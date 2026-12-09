@@ -7,8 +7,8 @@ import "google/protobuf/timestamp.proto";
 
 // ============================================================================
 // Lokryn Compliance Log Schema
-// 
-// A compliance-grade audit logging schema with first-class support for 
+//
+// A compliance-grade audit logging schema with first-class support for
 // AI/agent systems and MCP (Model Context Protocol).
 //
 // Design principles:
