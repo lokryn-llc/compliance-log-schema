@@ -2,8 +2,8 @@ syntax = "proto3";
 
 package lokryn.compliance.v1;
 
-import "google/protobuf/timestamp.proto";
 import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
 
 // ============================================================================
 // Lokryn Compliance Log Schema
@@ -42,22 +42,22 @@ enum Severity {
 // Outcome aligned with OCSF status_id
 // Export rule: FAILURE_* prefix maps to OCSF status_id 2
 enum Outcome {
-  OUTCOME_UNKNOWN = 0;              // OCSF: 0 (Unknown)
-  OUTCOME_SUCCESS = 1;              // OCSF: 1 (Success)
+  OUTCOME_UNKNOWN = 0; // OCSF: 0 (Unknown)
+  OUTCOME_SUCCESS = 1; // OCSF: 1 (Success)
   OUTCOME_FAILURE_UNAUTHORIZED = 2; // OCSF: 2 (Failure)
-  OUTCOME_FAILURE_DENIED = 3;       // OCSF: 2 (Failure)
-  OUTCOME_FAILURE_ERROR = 4;        // OCSF: 2 (Failure)
-  OUTCOME_OTHER = 99;               // OCSF: 99 (Other)
+  OUTCOME_FAILURE_DENIED = 3; // OCSF: 2 (Failure)
+  OUTCOME_FAILURE_ERROR = 4; // OCSF: 2 (Failure)
+  OUTCOME_OTHER = 99; // OCSF: 99 (Other)
 }
 
 // Sensitivity aligned with OCSF confidentiality_id (values 0-4 match exactly)
 // Export rule: PUBLIC_* prefix maps to OCSF confidentiality_id 1
 enum Sensitivity {
-  SENSITIVITY_UNKNOWN = 0;          // OCSF: 0 (Unknown)
-  SENSITIVITY_PUBLIC = 1;           // OCSF: 1 (Not Confidential)
-  SENSITIVITY_CONFIDENTIAL = 2;     // OCSF: 2 (Confidential)
-  SENSITIVITY_SECRET = 3;           // OCSF: 3 (Secret)
-  SENSITIVITY_TOP_SECRET = 4;       // OCSF: 4 (Top Secret)
+  SENSITIVITY_UNKNOWN = 0; // OCSF: 0 (Unknown)
+  SENSITIVITY_PUBLIC = 1; // OCSF: 1 (Not Confidential)
+  SENSITIVITY_CONFIDENTIAL = 2; // OCSF: 2 (Confidential)
+  SENSITIVITY_SECRET = 3; // OCSF: 3 (Secret)
+  SENSITIVITY_TOP_SECRET = 4; // OCSF: 4 (Top Secret)
   SENSITIVITY_PUBLIC_INTERNAL = 10; // OCSF: 1 (via PUBLIC_* prefix) - Lokryn extension
 }
 
