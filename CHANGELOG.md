@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - Unreleased
+
+### Fixed
+
+- Require `protobuf>=6.33.2`. The generated module is stamped with gencode
+  6.33.2 and raised `VersionError` on import with any older runtime, even
+  though the package declared `protobuf>=4.0`.
+- Stop shipping compiled `__pycache__` files in the repository.
+
+### Added
+
+- Test suite: generated code matches `proto/logentry.proto`, every event type
+  has an OCSF/OTel mapping, every example parses strictly as a `LogRequest`
+  and agrees with the mappings, and the mapping JSON files reference real
+  event types. CI runs it on every pull request.
+
 ## [0.2.0] - 2025-12-25
 
 ### Added
