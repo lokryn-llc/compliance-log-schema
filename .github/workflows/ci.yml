@@ -28,5 +28,4 @@ jobs:
           breaking: ${{ github.event_name == 'pull_request' }}
           breaking_against: "${{ github.event.repository.clone_url }}#branch=main"
           push: false
-          format: false
           pr_comment: false
