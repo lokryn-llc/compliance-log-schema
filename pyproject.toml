@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lokryn-compliance-log"
-version = "0.2.0"
+version = "0.2.1"
 description = "Protocol Buffers schema for compliance-grade audit logging. Built for SOC2, HIPAA, and PCI environments."
 readme = "README.md"
 license = "Apache-2.0"
@@ -38,7 +38,15 @@ classifiers = [
     "Topic :: Security",
 ]
 dependencies = [
-    "protobuf>=4.0",
+    # The generated code is stamped with protobuf gencode 6.33.2 and refuses to
+    # import on an older runtime (including any 4.x/5.x release).
+    "protobuf>=6.33.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "grpcio-tools>=1.76",
 ]
 
 [project.urls]

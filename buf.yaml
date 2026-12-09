@@ -5,6 +5,12 @@ modules:
 lint:
   use:
     - STANDARD
+  # These names are already published (wire JSON and generated code), so
+  # renaming them would be a breaking change. Everything else is enforced.
+  except:
+    - PACKAGE_DIRECTORY_MATCH
+    - ENUM_ZERO_VALUE_SUFFIX
+    - ENUM_VALUE_PREFIX
 breaking:
   use:
     - FILE
