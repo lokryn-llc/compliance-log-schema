@@ -31,13 +31,24 @@ Requires Python 3.10+ and `protobuf>=6.33.2`.
 
 ### Other languages (Buf)
 
-The schema is a single file, [`proto/logentry.proto`](proto/logentry.proto),
-package `lokryn.compliance.v1`. Generate code for any language with
-[Buf](https://buf.build/) or `protoc`:
+The schema is published on the Buf Schema Registry as
+[`buf.build/lokryn/compliance-log-schema`](https://buf.build/lokryn/compliance-log-schema).
+Add it to your `buf.yaml`:
+
+```yaml
+deps:
+  - buf.build/lokryn/compliance-log-schema
+```
+
+Then run:
 
 ```bash
-buf generate --template buf.gen.yaml
+buf dep update
+buf generate
 ```
+
+The schema is a single file, [`proto/logentry.proto`](proto/logentry.proto),
+package `lokryn.compliance.v1`, so plain `protoc` works too.
 
 ---
 
