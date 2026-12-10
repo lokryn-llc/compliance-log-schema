@@ -256,4 +256,8 @@ message MCPPayload {
   // JSON-RPC method of the MCP message, e.g. "tools/call" or
   // "resources/read". OTel: mcp.method.name.
   string method = 11;
+
+  // Prompt operations (prompts/get): which prompt, with which arguments.
+  string prompt_name = 12;
+  google.protobuf.Struct prompt_arguments = 13;
 }

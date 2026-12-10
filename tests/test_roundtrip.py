@@ -92,11 +92,14 @@ def mcp(draw):
         client_capabilities=draw(st.lists(text, max_size=3)),
         server_capabilities=draw(st.lists(text, max_size=3)),
         method=draw(text),
+        prompt_name=draw(text),
     )
     if draw(st.booleans()):
         p.tool_arguments.CopyFrom(draw(structs))
     if draw(st.booleans()):
         p.tool_result.CopyFrom(draw(structs))
+    if draw(st.booleans()):
+        p.prompt_arguments.CopyFrom(draw(structs))
     if draw(st.booleans()):
         p.sampling.CopyFrom(draw(genai()))
     return p
