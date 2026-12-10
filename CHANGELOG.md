@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- README rewritten for the current schema. Every example used `LogEntry`,
+  a `payload` bytes field and sensitivity names removed in 0.2.0, so none
+  of them ran.
+- Requires Python 3.10+ (3.9 is end of life and was never tested in CI).
 - **OCSF event mappings corrected against OCSF 1.3.0.** 14 of the 32 event
   types pointed at a class that does not exist under that number, or at the
   wrong activity. Records written with the old `ocsf_class_uid` /
@@ -44,6 +48,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ERROR as "Critical".
 - `get_mcp_method_name()` / `MCP_METHOD_NAMES`: EventType → OTel
   `mcp.method.name`.
+- `new_log_request()`, `stamp()` and `problems()`: build a record with the
+  derived OCSF/OTel fields, `time` and `metadata.schema_version` filled, and
+  check it is complete before writing. `SCHEMA_VERSION` is the package
+  version, so a stored record says which mapping table stamped it.
+- Round-trip tests (Hypothesis): any `LogRequest` survives binary, both JSON
+  spellings and text format; Python-written bytes decode and re-encode
+  identically through `protoc` (C++); `tests/golden/` pins the wire bytes of
+  every example.
+- README Python snippets are executed by the test suite.
+- CI: Python 3.10/3.12/3.14, a job pinned to the `protobuf==6.33.2` floor,
+  `buf format`, and `buf breaking` against the latest release tag as well as
+  `main`.
 - `tests/test_standards.py` checks every OCSF class, activity, enum value and
   field path, every OTel attribute and operation name, and every ECS field
   against snapshots of the upstream schemas (`tests/reference/`, rebuilt by

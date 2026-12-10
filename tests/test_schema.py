@@ -102,3 +102,15 @@ def test_event_type_mapping_files_use_real_event_types(path):
 def test_all_json_files_parse():
     for path in ROOT.glob("mappings/**/*.json"):
         json.loads(path.read_text(encoding="utf-8"))
+
+
+def _readme_blocks():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    parts = text.split("```python\n")[1:]
+    return [p.split("```", 1)[0] for p in parts]
+
+
+@pytest.mark.parametrize("index", range(len(_readme_blocks())))
+def test_readme_python_examples_run(index):
+    """Every Python snippet in the README must run against the package."""
+    exec(compile(_readme_blocks()[index], f"README.md[python block {index}]", "exec"), {})
