@@ -16,6 +16,7 @@ from lokryn_compliance_log.records import (
     new_log_request,
     problems,
     stamp,
+    uuid7,
 )
 from lokryn_compliance_log.v1.logentry_pb2 import (
     # Messages
@@ -98,6 +99,7 @@ __all__ = [
     "new_log_request",
     "problems",
     "stamp",
+    "uuid7",
     # Mappings
     "EVENT_TYPE_MAPPINGS",
     "get_mapping",

@@ -14,6 +14,7 @@
   "environment": "production",
   "resource": "mcp/servers/database-server/tools/query",
   "message": "MCP tool call: database query executed",
+  "event_id": "018d0c3e-5b1d-7c3a-9f2e-6a1b2c3d4e5f",
   "trace_id": "trace-mcp-tool-001",
   "span_id": "span-mcp-tool",
   "parent_span_id": "span-agent-decision",
@@ -28,6 +29,7 @@
   "mcp": {
     "protocol_version": "2024-11-05",
     "request_id": "tool-req-002",
+    "method": "tools/call",
     "tool_name": "query",
     "tool_arguments": {
       "sql": "SELECT COUNT(*) FROM orders WHERE status = 'pending'",

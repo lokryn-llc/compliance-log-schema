@@ -91,6 +91,7 @@ def mcp(draw):
         resource_mime_type=draw(text),
         client_capabilities=draw(st.lists(text, max_size=3)),
         server_capabilities=draw(st.lists(text, max_size=3)),
+        method=draw(text),
     )
     if draw(st.booleans()):
         p.tool_arguments.CopyFrom(draw(structs))
@@ -135,6 +136,7 @@ def log_requests(draw):
         request_size_bytes=draw(i64),
         response_size_bytes=draw(i64),
         geo_region=draw(text),
+        event_id=draw(text),
     )
     if draw(st.booleans()):
         r.time.FromDatetime(draw(timestamps))
@@ -257,8 +259,32 @@ def test_stamp_overwrites_stale_derived_fields_but_keeps_time():
     assert r.metadata.schema_version == "custom"
 
 
+def test_stamp_sets_event_id_and_mcp_method():
+    when = datetime(2026, 3, 1, tzinfo=timezone.utc)
+    r = clog.new_log_request(
+        clog.EVENT_RESOURCE_READ, now=when, mcp=pb.MCPPayload(resource_uri="file:///a")
+    )
+    assert r.mcp.method == "resources/read"
+    import uuid
+
+    u = uuid.UUID(r.event_id)
+    assert u.version == 7 and u.variant == uuid.RFC_4122
+    assert int.from_bytes(u.bytes[:6], "big") == int(when.timestamp() * 1000)
+    # An id or method the writer chose is kept.
+    r2 = clog.new_log_request(
+        clog.EVENT_TOOL_INVOCATION, event_id="fixed", mcp=pb.MCPPayload(method="custom/x")
+    )
+    assert (r2.event_id, r2.mcp.method) == ("fixed", "custom/x")
+
+
+def test_uuid7_sorts_by_time():
+    a = clog.uuid7(datetime(2026, 1, 1, tzinfo=timezone.utc))
+    b = clog.uuid7(datetime(2026, 1, 2, tzinfo=timezone.utc))
+    assert a < b
+
+
 def test_problems_flags_incomplete_and_stale_records():
-    assert len(clog.problems(pb.LogRequest())) == 4
+    assert len(clog.problems(pb.LogRequest())) == 5
     r = clog.new_log_request(clog.EVENT_LOGIN, outcome=clog.OUTCOME_SUCCESS, actor_id="u")
     r.ocsf_activity_id = 9
     assert any("stamp()" in p for p in clog.problems(r))

@@ -166,6 +166,12 @@ message LogRequest {
   int64 request_size_bytes = 29;
   int64 response_size_bytes = 30;
   string geo_region = 31;
+
+  // === Identity of this record ===
+  // Unique per record (UUIDv7 recommended, so ids sort by time). Lets a
+  // reader de-duplicate retried writes and lets a ledger or another record
+  // point at this one. OCSF: metadata.uid; ECS: event.id.
+  string event_id = 32;
 }
 
 // ============================================================================
@@ -246,4 +252,8 @@ message MCPPayload {
   // Capabilities (from initialize handshake)
   repeated string client_capabilities = 9;
   repeated string server_capabilities = 10;
+
+  // JSON-RPC method of the MCP message, e.g. "tools/call" or
+  // "resources/read". OTel: mcp.method.name.
+  string method = 11;
 }
