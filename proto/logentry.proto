@@ -26,7 +26,9 @@ import "google/protobuf/timestamp.proto";
 // ENUMS
 // ============================================================================
 
-// Severity levels aligned with RFC 5424 / OCSF severity_id (values 1-8 match exactly)
+// Severity levels from RFC 5424, numbered upward from DEBUG = 1.
+// These are NOT OCSF severity_id values (OCSF has 1 Informational .. 6 Fatal);
+// convert with get_ocsf_severity_id() / mappings SEVERITY_TO_OCSF_SEVERITY.
 enum Severity {
   SEVERITY_UNKNOWN = 0;
   SEVERITY_DEBUG = 1;

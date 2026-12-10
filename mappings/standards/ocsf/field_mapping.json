@@ -6,8 +6,19 @@
     {
       "lokryn_field": "severity",
       "target_field": "severity_id",
-      "transform": "passthrough",
-      "notes": "Values 1-8 align exactly with OCSF severity_id"
+      "transform": "map",
+      "notes": "Not numerically aligned. Use get_ocsf_severity_id(): DEBUG/INFO->1 Informational, NOTICE->2 Low, WARNING->3 Medium, ERROR->4 High, CRITICAL/ALERT->5 Critical, EMERGENCY->6 Fatal",
+      "transform_rules": {
+        "SEVERITY_UNKNOWN": 0,
+        "SEVERITY_DEBUG": 1,
+        "SEVERITY_INFO": 1,
+        "SEVERITY_NOTICE": 2,
+        "SEVERITY_WARNING": 3,
+        "SEVERITY_ERROR": 4,
+        "SEVERITY_CRITICAL": 5,
+        "SEVERITY_ALERT": 5,
+        "SEVERITY_EMERGENCY": 6
+      }
     },
     {
       "lokryn_field": "outcome",
@@ -50,8 +61,8 @@
     {
       "lokryn_field": "time",
       "target_field": "time",
-      "transform": "passthrough",
-      "notes": "ISO 8601 timestamp"
+      "transform": "epoch_millis",
+      "notes": "OCSF time is timestamp_t: integer milliseconds since the Unix epoch. Optionally also emit time_dt (RFC 3339)."
     },
     {
       "lokryn_field": "trace_id",
@@ -80,8 +91,9 @@
     },
     {
       "lokryn_field": "environment",
-      "target_field": "metadata.product.deployment",
-      "transform": "rename"
+      "target_field": "metadata.labels",
+      "transform": "label",
+      "notes": "OCSF 1.3.0 has no environment field; append \"environment:<value>\" to metadata.labels"
     },
     {
       "lokryn_field": "resource",
@@ -113,6 +125,18 @@
       "lokryn_field": "metadata.schema_version",
       "target_field": "metadata.version",
       "transform": "rename"
+    },
+    {
+      "lokryn_field": "(derived)",
+      "target_field": "type_uid",
+      "transform": "derive",
+      "notes": "Required by OCSF: class_uid * 100 + activity_id"
+    },
+    {
+      "lokryn_field": "(derived)",
+      "target_field": "category_uid",
+      "transform": "derive",
+      "notes": "Required by OCSF: class_uid // 1000"
     }
   ]
 }

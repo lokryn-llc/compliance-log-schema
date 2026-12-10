@@ -12,7 +12,7 @@
       "lokryn_field": "severity",
       "target_field": "event.severity",
       "transform": "passthrough",
-      "notes": "Values 1-8"
+      "notes": "Lokryn values 1-8 (DEBUG..EMERGENCY); ECS event.severity is source-defined, so pass through"
     },
     {
       "lokryn_field": "outcome",
@@ -42,8 +42,9 @@
     },
     {
       "lokryn_field": "parent_span_id",
-      "target_field": "parent.id",
-      "transform": "rename"
+      "target_field": "labels.parent_span_id",
+      "transform": "rename",
+      "notes": "ECS 8.17 has no field for this; kept as a custom label"
     },
     {
       "lokryn_field": "actor_id",
@@ -73,8 +74,9 @@
     },
     {
       "lokryn_field": "session_id",
-      "target_field": "session.id",
-      "transform": "rename"
+      "target_field": "labels.session_id",
+      "transform": "rename",
+      "notes": "ECS 8.17 has no field for this; kept as a custom label"
     },
     {
       "lokryn_field": "duration_ms",
@@ -85,13 +87,15 @@
     },
     {
       "lokryn_field": "client_id",
-      "target_field": "client.id",
-      "transform": "rename"
+      "target_field": "labels.client_id",
+      "transform": "rename",
+      "notes": "ECS 8.17 has no field for this; kept as a custom label"
     },
     {
       "lokryn_field": "server_id",
-      "target_field": "server.id",
-      "transform": "rename"
+      "target_field": "labels.server_id",
+      "transform": "rename",
+      "notes": "ECS 8.17 has no field for this; kept as a custom label"
     },
     {
       "lokryn_field": "geo_region",

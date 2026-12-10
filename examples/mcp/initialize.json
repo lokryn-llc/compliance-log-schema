@@ -5,7 +5,6 @@
   "sensitivity": 1,
   "ocsf_class_uid": 6003,
   "ocsf_activity_id": 1,
-  "otel_operation_name": "create_agent",
   "time": "2024-01-15T10:29:55.000Z",
   "duration_ms": 150,
   "actor_id": "mcp-client-001",

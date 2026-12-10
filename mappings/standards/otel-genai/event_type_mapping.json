@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "target_standard": "otel-genai",
-  "target_version": "1.37.0",
+  "target_version": "semantic-conventions-genai 0.1.0",
   "mappings": [
     {
       "lokryn_event_type": "EVENT_TOOL_INVOCATION",
@@ -26,7 +26,7 @@
     {
       "lokryn_event_type": "EVENT_CONTEXT_ACCESS",
       "lokryn_value": 24,
-      "otel_operation_name": "embeddings"
+      "otel_operation_name": "retrieval"
     },
     {
       "lokryn_event_type": "EVENT_PROMPT_EXECUTION",
@@ -42,42 +42,50 @@
     {
       "lokryn_event_type": "EVENT_MCP_INITIALIZE",
       "lokryn_value": 30,
-      "otel_operation_name": "create_agent"
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_MCP_INITIALIZED",
       "lokryn_value": 31,
-      "otel_operation_name": "create_agent"
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_MCP_PING",
       "lokryn_value": 32,
-      "otel_operation_name": null
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_MCP_SHUTDOWN",
       "lokryn_value": 33,
-      "otel_operation_name": null
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_TOOL_LIST",
       "lokryn_value": 34,
-      "otel_operation_name": null
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_RESOURCE_LIST",
       "lokryn_value": 35,
-      "otel_operation_name": null
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_PROMPT_LIST",
       "lokryn_value": 36,
-      "otel_operation_name": null
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_RESOURCE_READ",
       "lokryn_value": 37,
-      "otel_operation_name": null
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_SAMPLING_REQUEST",
@@ -92,17 +100,20 @@
     {
       "lokryn_event_type": "EVENT_TRANSPORT_CONNECT",
       "lokryn_value": 40,
-      "otel_operation_name": null
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_TRANSPORT_DISCONNECT",
       "lokryn_value": 41,
-      "otel_operation_name": null
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     },
     {
       "lokryn_event_type": "EVENT_TRANSPORT_ERROR",
       "lokryn_value": 42,
-      "otel_operation_name": null
+      "otel_operation_name": null,
+      "notes": "No gen_ai.operation.name applies; MCP operations map to mcp.method.name"
     }
   ],
   "notes": "Traditional audit events (1-12) have no OTel GenAI mapping as they are not AI/ML operations"

@@ -43,7 +43,7 @@
     },
     "attributes": {
       "gen_ai.operation.name": "chat",
-      "gen_ai.system": "anthropic",
+      "gen_ai.provider.name": "anthropic",
       "gen_ai.request.model": "claude-3-opus-20240229",
       "gen_ai.request.temperature": 0.7,
       "gen_ai.request.max_tokens": 1024,
@@ -52,9 +52,9 @@
       "gen_ai.usage.output_tokens": 420,
       "gen_ai.response.id": "msg_abc123",
       "gen_ai.response.finish_reasons": ["end_turn"],
-      "gen_ai.server.time_to_first_token": 180,
+      "gen_ai.response.time_to_first_chunk": 0.18,
       "service.name": "inference-service",
-      "deployment.environment": "production",
+      "deployment.environment.name": "production",
       "user.id": "agent-001",
       "session.id": "sess-789"
     },

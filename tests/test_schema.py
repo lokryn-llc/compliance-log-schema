@@ -66,8 +66,9 @@ def test_examples_are_valid_log_requests(path):
             mapping.ocsf_class_uid,
             mapping.ocsf_activity_id,
         ), f"{path.name} disagrees with mappings.py"
-    if msg.otel_operation_name and mapping.otel_operation_name:
-        assert msg.otel_operation_name == mapping.otel_operation_name
+    assert msg.otel_operation_name == (mapping.otel_operation_name or ""), (
+        f"{path.name} disagrees with mappings.py"
+    )
 
 
 def test_ocsf_event_type_json_matches_python_mappings():

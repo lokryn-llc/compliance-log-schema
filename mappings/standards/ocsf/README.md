@@ -11,12 +11,34 @@ Maps Lokryn compliance log schema to OCSF v1.3.0.
 
 - Lokryn fields are canonical
 - OCSF values are pre-translated and stored at write time (`ocsf_class_uid`, `ocsf_activity_id`)
-- Export is field rename only - no runtime transformation required
+- Export is mostly field renames; severity, time and environment need the small transforms below
 
 ## Key Mappings
 
+### Event types
+`event_type_mapping.json` (and `mappings.py`) map each EventType to an OCSF
+1.3.0 class and activity. `tests/test_standards.py` checks every class,
+activity, enum value and field path against a snapshot of the OCSF 1.3.0
+schema in `tests/reference/ocsf.json`.
+
 ### Severity
-Lokryn severity values 1-8 align exactly with OCSF `severity_id`.
+Lokryn severity is RFC 5424 numbered upward (DEBUG=1 … EMERGENCY=8). It does
+**not** line up with OCSF `severity_id` (1 Informational … 6 Fatal); convert
+with `get_ocsf_severity_id()`:
+
+| Lokryn | OCSF severity_id |
+|---|---|
+| DEBUG, INFO | 1 Informational |
+| NOTICE | 2 Low |
+| WARNING | 3 Medium |
+| ERROR | 4 High |
+| CRITICAL, ALERT | 5 Critical |
+| EMERGENCY | 6 Fatal |
+
+### Time
+OCSF `time` is epoch milliseconds, not an RFC 3339 string. Exporters also
+set the required `category_uid` (class_uid // 1000) and `type_uid`
+(class_uid × 100 + activity_id).
 
 ### Outcome
 Lokryn uses granular failure types. Export rule:

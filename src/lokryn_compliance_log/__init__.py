@@ -7,6 +7,9 @@ from lokryn_compliance_log.mappings import (
     get_otel_operation_name,
     get_ocsf_status_id,
     get_ocsf_confidentiality_id,
+    get_ocsf_severity_id,
+    get_mcp_method_name,
+    MCP_METHOD_NAMES,
 )
 from lokryn_compliance_log.v1.logentry_pb2 import (
     # Messages
@@ -91,6 +94,9 @@ __all__ = [
     "get_otel_operation_name",
     "get_ocsf_status_id",
     "get_ocsf_confidentiality_id",
+    "get_ocsf_severity_id",
+    "get_mcp_method_name",
+    "MCP_METHOD_NAMES",
     # Messages
     "LogRequest",
     "Metadata",

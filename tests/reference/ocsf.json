@@ -1,0 +1,2526 @@
+{
+ "source": "https://github.com/ocsf/ocsf-schema @ c8bde8c4cc7e93bb4a36e873623bbe099da22fb5",
+ "version": "1.3.0",
+ "classes": {
+  "1001": {
+   "name": "File System Activity",
+   "activities": {
+    "1": "Create",
+    "2": "Read",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Rename",
+    "6": "Set Attributes",
+    "7": "Set Security",
+    "8": "Get Attributes",
+    "9": "Get Security",
+    "10": "Encrypt",
+    "11": "Decrypt",
+    "12": "Mount",
+    "13": "Unmount",
+    "14": "Open"
+   }
+  },
+  "1002": {
+   "name": "Kernel Extension Activity",
+   "activities": {
+    "1": "Load",
+    "2": "Unload"
+   }
+  },
+  "1003": {
+   "name": "Kernel Activity",
+   "activities": {
+    "1": "Create",
+    "2": "Read",
+    "3": "Delete",
+    "4": "Invoke"
+   }
+  },
+  "1004": {
+   "name": "Memory Activity",
+   "activities": {
+    "1": "Allocate Page",
+    "2": "Modify Page",
+    "3": "Delete Page",
+    "4": "Buffer Overflow",
+    "5": "Disable DEP",
+    "6": "Enable DEP",
+    "7": "Read",
+    "8": "Write",
+    "9": "Map View"
+   }
+  },
+  "1005": {
+   "name": "Module Activity",
+   "activities": {
+    "1": "Load",
+    "2": "Unload"
+   }
+  },
+  "1006": {
+   "name": "Scheduled Job Activity",
+   "activities": {
+    "1": "Create",
+    "2": "Update",
+    "3": "Delete",
+    "4": "Enable",
+    "5": "Disable",
+    "6": "Start"
+   }
+  },
+  "1007": {
+   "name": "Process Activity",
+   "activities": {
+    "1": "Launch",
+    "2": "Terminate",
+    "3": "Open",
+    "4": "Inject",
+    "5": "Set User ID"
+   }
+  },
+  "1008": {
+   "name": "Event Log Activity",
+   "activities": {
+    "1": "Clear",
+    "2": "Delete",
+    "3": "Export",
+    "4": "Archive",
+    "5": "Rotate",
+    "6": "Start",
+    "7": "Stop",
+    "8": "Restart",
+    "9": "Enable",
+    "10": "Disable"
+   }
+  },
+  "2001": {
+   "name": "Security Finding",
+   "activities": {
+    "1": "Create",
+    "2": "Update",
+    "3": "Close"
+   }
+  },
+  "2002": {
+   "name": "Vulnerability Finding",
+   "activities": {
+    "1": "Create",
+    "2": "Update",
+    "3": "Close"
+   }
+  },
+  "2003": {
+   "name": "Compliance Finding",
+   "activities": {
+    "1": "Create",
+    "2": "Update",
+    "3": "Close"
+   }
+  },
+  "2004": {
+   "name": "Detection Finding",
+   "activities": {
+    "1": "Create",
+    "2": "Update",
+    "3": "Close"
+   }
+  },
+  "2005": {
+   "name": "Incident Finding",
+   "activities": {
+    "1": "Create",
+    "2": "Update",
+    "3": "Close"
+   }
+  },
+  "2006": {
+   "name": "Data Security Finding",
+   "activities": {
+    "1": "Create",
+    "2": "Update",
+    "3": "Close",
+    "4": "Suppressed"
+   }
+  },
+  "3001": {
+   "name": "Account Change",
+   "activities": {
+    "1": "Create",
+    "2": "Enable",
+    "3": "Password Change",
+    "4": "Password Reset",
+    "5": "Disable",
+    "6": "Delete",
+    "7": "Attach Policy",
+    "8": "Detach Policy",
+    "9": "Lock",
+    "10": "MFA Factor Enable",
+    "11": "MFA Factor Disable"
+   }
+  },
+  "3002": {
+   "name": "Authentication",
+   "activities": {
+    "1": "Logon",
+    "2": "Logoff",
+    "3": "Authentication Ticket",
+    "4": "Service Ticket Request",
+    "5": "Service Ticket Renew",
+    "6": "Preauth"
+   }
+  },
+  "3003": {
+   "name": "Authorize Session",
+   "activities": {
+    "1": "Assign Privileges",
+    "2": "Assign Groups"
+   }
+  },
+  "3004": {
+   "name": "Entity Management",
+   "activities": {
+    "1": "Create",
+    "2": "Read",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Move",
+    "6": "Enroll",
+    "7": "Unenroll",
+    "8": "Enable",
+    "9": "Disable",
+    "10": "Activate",
+    "11": "Deactivate",
+    "12": "Suspend",
+    "13": "Resume"
+   }
+  },
+  "3005": {
+   "name": "User Access Management",
+   "activities": {
+    "1": "Assign Privileges",
+    "2": "Revoke Privileges"
+   }
+  },
+  "3006": {
+   "name": "Group Management",
+   "activities": {
+    "1": "Assign Privileges",
+    "2": "Revoke Privileges",
+    "3": "Add User",
+    "4": "Remove User",
+    "5": "Delete",
+    "6": "Create"
+   }
+  },
+  "4001": {
+   "name": "Network Activity",
+   "activities": {
+    "1": "Open",
+    "2": "Close",
+    "3": "Reset",
+    "4": "Fail",
+    "5": "Refuse",
+    "6": "Traffic",
+    "7": "Listen"
+   }
+  },
+  "4002": {
+   "name": "HTTP Activity",
+   "activities": {
+    "1": "Connect",
+    "2": "Delete",
+    "3": "Get",
+    "4": "Head",
+    "5": "Options",
+    "6": "Post",
+    "7": "Put",
+    "8": "Trace"
+   }
+  },
+  "4003": {
+   "name": "DNS Activity",
+   "activities": {
+    "1": "Query",
+    "2": "Response",
+    "6": "Traffic"
+   }
+  },
+  "4004": {
+   "name": "DHCP Activity",
+   "activities": {
+    "1": "Discover",
+    "2": "Offer",
+    "3": "Request",
+    "4": "Decline",
+    "5": "Ack",
+    "6": "Nak",
+    "7": "Release",
+    "8": "Inform",
+    "9": "Expire"
+   }
+  },
+  "4005": {
+   "name": "RDP Activity",
+   "activities": {
+    "1": "Initial Request",
+    "2": "Initial Response",
+    "3": "Connect Request",
+    "4": "Connect Response",
+    "5": "TLS Handshake",
+    "6": "Traffic"
+   }
+  },
+  "4006": {
+   "name": "SMB Activity",
+   "activities": {
+    "1": "File Supersede",
+    "2": "File Open",
+    "3": "File Create",
+    "4": "File Open If",
+    "5": "File Overwrite",
+    "6": "File Overwrite If"
+   }
+  },
+  "4007": {
+   "name": "SSH Activity",
+   "activities": {
+    "1": "Open",
+    "2": "Close",
+    "3": "Reset",
+    "4": "Fail",
+    "5": "Refuse",
+    "6": "Traffic",
+    "7": "Listen"
+   }
+  },
+  "4008": {
+   "name": "FTP Activity",
+   "activities": {
+    "1": "Put",
+    "2": "Get",
+    "3": "Poll",
+    "4": "Delete",
+    "5": "Rename",
+    "6": "List"
+   }
+  },
+  "4009": {
+   "name": "Email Activity",
+   "activities": {
+    "1": "Send",
+    "2": "Receive",
+    "3": "Scan"
+   }
+  },
+  "4010": {
+   "name": "Network File Activity",
+   "activities": {
+    "1": "Upload",
+    "2": "Download",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Rename",
+    "6": "Copy",
+    "7": "Move",
+    "8": "Restore",
+    "9": "Preview",
+    "10": "Lock",
+    "11": "Unlock",
+    "12": "Share",
+    "13": "Unshare",
+    "14": "Open",
+    "15": "Sync",
+    "16": "Unsync"
+   }
+  },
+  "4011": {
+   "name": "Email File Activity",
+   "activities": {
+    "1": "Send",
+    "2": "Receive",
+    "3": "Scan"
+   }
+  },
+  "4012": {
+   "name": "Email URL Activity",
+   "activities": {
+    "1": "Send",
+    "2": "Receive",
+    "3": "Scan"
+   }
+  },
+  "4013": {
+   "name": "NTP Activity",
+   "activities": {
+    "1": "Symmetric Active Exchange",
+    "2": "Symmetric Passive Response",
+    "3": "Client Synchronization",
+    "4": "Server Response",
+    "5": "Broadcast",
+    "6": "Control",
+    "7": "Private Use Case"
+   }
+  },
+  "4014": {
+   "name": "Tunnel Activity",
+   "activities": {
+    "1": "Open",
+    "2": "Close",
+    "3": "Renew"
+   }
+  },
+  "5001": {
+   "name": "Device Inventory Info",
+   "activities": {
+    "1": "Log",
+    "2": "Collect"
+   }
+  },
+  "5002": {
+   "name": "Device Config State",
+   "activities": {
+    "1": "Log",
+    "2": "Collect"
+   }
+  },
+  "5003": {
+   "name": "User Inventory Info",
+   "activities": {
+    "1": "Log",
+    "2": "Collect"
+   }
+  },
+  "5004": {
+   "name": "Operating System Patch State",
+   "activities": {
+    "1": "Log",
+    "2": "Collect"
+   }
+  },
+  "5006": {
+   "name": "Kernel Object Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5007": {
+   "name": "File Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5008": {
+   "name": "Folder Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5009": {
+   "name": "Admin Group Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5010": {
+   "name": "Job Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5011": {
+   "name": "Module Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5012": {
+   "name": "Network Connection Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5013": {
+   "name": "Networks Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5014": {
+   "name": "Peripheral Device Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5015": {
+   "name": "Process Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5016": {
+   "name": "Service Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5017": {
+   "name": "User Session Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5018": {
+   "name": "User Query",
+   "activities": {
+    "1": "Query"
+   }
+  },
+  "5019": {
+   "name": "Device Config State Change",
+   "activities": {
+    "1": "Log",
+    "2": "Collect"
+   }
+  },
+  "5020": {
+   "name": "Software Inventory Info",
+   "activities": {
+    "1": "Log",
+    "2": "Collect"
+   }
+  },
+  "6001": {
+   "name": "Web Resources Activity",
+   "activities": {
+    "1": "Create",
+    "2": "Read",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Search",
+    "6": "Import",
+    "7": "Export",
+    "8": "Share"
+   }
+  },
+  "6002": {
+   "name": "Application Lifecycle",
+   "activities": {
+    "1": "Install",
+    "2": "Remove",
+    "3": "Start",
+    "4": "Stop",
+    "5": "Restart",
+    "6": "Enable",
+    "7": "Disable",
+    "8": "Update"
+   }
+  },
+  "6003": {
+   "name": "API Activity",
+   "activities": {
+    "1": "Create",
+    "2": "Read",
+    "3": "Update",
+    "4": "Delete"
+   }
+  },
+  "6004": {
+   "name": "Web Resource Access Activity",
+   "activities": {
+    "1": "Access Grant",
+    "2": "Access Deny",
+    "3": "Access Revoke",
+    "4": "Access Error"
+   }
+  },
+  "6005": {
+   "name": "Datastore Activity",
+   "activities": {
+    "1": "Read",
+    "2": "Update",
+    "3": "Connect",
+    "4": "Query",
+    "5": "Write",
+    "6": "Create",
+    "7": "Delete",
+    "8": "List",
+    "9": "Encrypt",
+    "10": "Decrypt"
+   }
+  },
+  "6006": {
+   "name": "File Hosting Activity",
+   "activities": {
+    "1": "Upload",
+    "2": "Download",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Rename",
+    "6": "Copy",
+    "7": "Move",
+    "8": "Restore",
+    "9": "Preview",
+    "10": "Lock",
+    "11": "Unlock",
+    "12": "Share",
+    "13": "Unshare",
+    "14": "Open",
+    "15": "Sync",
+    "16": "Unsync"
+   }
+  },
+  "6007": {
+   "name": "Scan Activity",
+   "activities": {
+    "1": "Started",
+    "2": "Completed",
+    "3": "Cancelled",
+    "4": "Duration Violation",
+    "5": "Pause Violation",
+    "6": "Error",
+    "7": "Paused",
+    "8": "Resumed",
+    "9": "Restarted",
+    "10": "Delayed"
+   }
+  },
+  "7001": {
+   "name": "Remediation Activity",
+   "activities": {
+    "1": "Isolate",
+    "2": "Evict",
+    "3": "Restore",
+    "4": "Harden"
+   }
+  },
+  "7002": {
+   "name": "File Remediation Activity",
+   "activities": {
+    "1": "Isolate",
+    "2": "Evict",
+    "3": "Restore",
+    "4": "Harden"
+   }
+  },
+  "7003": {
+   "name": "Process Remediation Activity",
+   "activities": {
+    "1": "Isolate",
+    "2": "Evict",
+    "3": "Restore",
+    "4": "Harden"
+   }
+  },
+  "7004": {
+   "name": "Network Remediation Activity",
+   "activities": {
+    "1": "Isolate",
+    "2": "Evict",
+    "3": "Restore",
+    "4": "Harden"
+   }
+  }
+ },
+ "attributes": {
+  "access_list": null,
+  "access_mask": null,
+  "access_result": null,
+  "accessed_time": null,
+  "accessor": "user",
+  "account": "account",
+  "ack_reason": null,
+  "ack_result": null,
+  "action": null,
+  "action_id": null,
+  "activity_id": null,
+  "activity_name": null,
+  "actor": "actor",
+  "actual_permissions": null,
+  "affected_code": "affected_code",
+  "affected_packages": "affected_package",
+  "agent": "agent",
+  "agent_list": "agent",
+  "alert": null,
+  "algorithm": null,
+  "algorithm_id": null,
+  "analytic": "analytic",
+  "answers": "dns_answer",
+  "api": "api",
+  "app": "product",
+  "app_name": null,
+  "app_uid": null,
+  "architecture": null,
+  "args": null,
+  "assignee": "user",
+  "assignee_group": "group",
+  "attacks": "attack",
+  "attempt": null,
+  "attributes": null,
+  "auth_factors": "auth_factor",
+  "auth_protocol": null,
+  "auth_protocol_id": null,
+  "auth_type": null,
+  "auth_type_id": null,
+  "authorizations": "authorization",
+  "autonomous_system": "autonomous_system",
+  "autoscale_uid": null,
+  "avg_timespan": "timespan",
+  "banner": null,
+  "base_address": null,
+  "base_score": null,
+  "bios_date": null,
+  "bios_manufacturer": null,
+  "bios_ver": null,
+  "boot_time": null,
+  "boundary": null,
+  "boundary_id": null,
+  "build": null,
+  "bulletin": null,
+  "bytes": null,
+  "bytes_in": null,
+  "bytes_out": null,
+  "capabilities": null,
+  "caption": null,
+  "categories": null,
+  "category": null,
+  "category_id": null,
+  "category_ids": null,
+  "category_name": null,
+  "category_uid": null,
+  "cc": null,
+  "certificate": "certificate",
+  "certificate_chain": null,
+  "chassis": null,
+  "chunks": null,
+  "chunks_in": null,
+  "chunks_out": null,
+  "cipher": null,
+  "cis_benchmark": "cis_benchmark",
+  "cis_benchmark_result": "cis_benchmark_result",
+  "cis_controls": "cis_control",
+  "cis_csc": "cis_csc",
+  "city": null,
+  "class": null,
+  "class_name": null,
+  "class_uid": null,
+  "classification": null,
+  "classification_ids": null,
+  "classifications": null,
+  "client_ciphers": null,
+  "client_dialects": null,
+  "client_hassh": "hassh",
+  "cloud": "cloud",
+  "cloud_partition": null,
+  "cmd_line": null,
+  "code": null,
+  "codes": null,
+  "color_depth": null,
+  "command": null,
+  "command_response": null,
+  "command_responses": null,
+  "command_uid": null,
+  "comment": null,
+  "company_name": null,
+  "compliance": "compliance",
+  "compliance_references": "kb_article",
+  "compliance_standards": "kb_article",
+  "component": null,
+  "condition": null,
+  "confidence": null,
+  "confidence_id": null,
+  "confidence_score": null,
+  "confidentiality": null,
+  "confidentiality_id": null,
+  "connection_info": "network_connection_info",
+  "connection_uid": null,
+  "container": "container",
+  "containers": "container",
+  "content_type": null,
+  "continent": null,
+  "control": null,
+  "coordinates": null,
+  "correlation_uid": null,
+  "cost_center": null,
+  "count": null,
+  "countermeasures": "d3fend",
+  "country": null,
+  "cpe_name": null,
+  "cpu_bits": null,
+  "cpu_cores": null,
+  "cpu_count": null,
+  "cpu_speed": null,
+  "cpu_type": null,
+  "create_mask": null,
+  "created_time": null,
+  "creator": "user",
+  "credential_uid": null,
+  "criticality": null,
+  "customer_uid": null,
+  "cve": "cve",
+  "cves": "cve",
+  "cvss": "cvss",
+  "cwe": "cwe",
+  "cwe_uid": null,
+  "cwe_url": null,
+  "d3f_tactic": "d3f_tactic",
+  "d3f_technique": "d3f_technique",
+  "data": null,
+  "data_classification": "data_classification",
+  "data_lifecycle_state": null,
+  "data_lifecycle_state_id": null,
+  "data_security": "data_security",
+  "data_sources": null,
+  "database": "database",
+  "databucket": "databucket",
+  "dce_rpc": "dce_rpc",
+  "decision": null,
+  "delay": null,
+  "deleted_time": null,
+  "delivered_to": null,
+  "depth": null,
+  "desc": null,
+  "desktop_display": "display",
+  "details": null,
+  "detection_pattern": null,
+  "detection_system": null,
+  "detection_system_id": null,
+  "detection_uid": null,
+  "developer_uid": null,
+  "device": "device",
+  "devices": "device",
+  "dialect": null,
+  "digest": "fingerprint",
+  "direction": null,
+  "direction_id": null,
+  "dispersion": null,
+  "disposition": null,
+  "disposition_id": null,
+  "dkim": null,
+  "dkim_domain": null,
+  "dkim_signature": null,
+  "dmarc": null,
+  "dmarc_override": null,
+  "dmarc_policy": null,
+  "dnssec_status": null,
+  "dnssec_status_id": null,
+  "domain": null,
+  "domain_contact": "domain_contact",
+  "domain_contacts": "domain_contact",
+  "driver": "kernel_driver",
+  "dst_endpoint": "network_endpoint",
+  "duration": null,
+  "duration_days": null,
+  "duration_hours": null,
+  "duration_mins": null,
+  "duration_months": null,
+  "duration_secs": null,
+  "duration_weeks": null,
+  "duration_years": null,
+  "edition": null,
+  "email": "email",
+  "email_addr": null,
+  "email_addrs": null,
+  "email_auth": "email_auth",
+  "email_uid": null,
+  "employee_uid": null,
+  "end_line": null,
+  "end_time": null,
+  "endpoint_connections": "endpoint_connection",
+  "enrichments": "enrichment",
+  "entity": "managed_entity",
+  "entity_result": "managed_entity",
+  "epoch": null,
+  "epss": "epss",
+  "error": null,
+  "error_message": null,
+  "event_code": null,
+  "evidence": null,
+  "evidences": "evidences",
+  "exit_code": null,
+  "expiration_reason": null,
+  "expiration_time": null,
+  "ext": null,
+  "extension": "extension",
+  "extension_list": "tls_extension",
+  "extensions": "extension",
+  "factor_type": null,
+  "factor_type_id": null,
+  "feature": "feature",
+  "file": "file",
+  "file_diff": null,
+  "file_result": "file",
+  "finding": "finding",
+  "finding_info": "finding_info",
+  "finding_info_list": "finding_info",
+  "fingerprint": "fingerprint",
+  "fingerprints": "fingerprint",
+  "firewall_rule": "firewall_rule",
+  "first_seen_time": null,
+  "fix_available": null,
+  "fixed_in_version": null,
+  "flag_ids": null,
+  "flags": null,
+  "folder": "file",
+  "from": null,
+  "full_name": null,
+  "function_keys": null,
+  "function_name": null,
+  "geohash": null,
+  "given_name": null,
+  "group": "group",
+  "group_name": null,
+  "groups": "group",
+  "handshake_dur": null,
+  "hash": "fingerprint",
+  "hashes": "fingerprint",
+  "hire_time": null,
+  "hostname": null,
+  "http_cookies": "http_cookie",
+  "http_headers": "http_header",
+  "http_method": null,
+  "http_only": null,
+  "http_request": "http_request",
+  "http_response": "http_response",
+  "http_status": null,
+  "hw_info": "device_hw_info",
+  "hypervisor": null,
+  "identifier_cookie": null,
+  "idp": "idp",
+  "image": "image",
+  "ime": null,
+  "imei": null,
+  "impact": null,
+  "impact_id": null,
+  "impact_score": null,
+  "injection_type": null,
+  "injection_type_id": null,
+  "install_state": null,
+  "install_state_id": null,
+  "instance_uid": null,
+  "integrity": null,
+  "integrity_id": null,
+  "interface_name": null,
+  "interface_uid": null,
+  "intermediate_ips": null,
+  "invoked_by": null,
+  "ip": null,
+  "is_applied": null,
+  "is_cleartext": null,
+  "is_compliant": null,
+  "is_default": null,
+  "is_exploit_available": null,
+  "is_fix_available": null,
+  "is_hotp": null,
+  "is_http_only": null,
+  "is_managed": null,
+  "is_mfa": null,
+  "is_new_logon": null,
+  "is_on_premises": null,
+  "is_personal": null,
+  "is_remote": null,
+  "is_renewal": null,
+  "is_secure": null,
+  "is_self_signed": null,
+  "is_superseded": null,
+  "is_suspected_breach": null,
+  "is_system": null,
+  "is_totp": null,
+  "is_trusted": null,
+  "is_vpn": null,
+  "isp": null,
+  "issuer": null,
+  "ja3_hash": "fingerprint",
+  "ja3s_hash": "fingerprint",
+  "ja4_fingerprint_list": "ja4_fingerprint",
+  "job": "job",
+  "job_title": null,
+  "kb_article_list": "kb_article",
+  "kb_articles": null,
+  "kernel": "kernel",
+  "key_length": null,
+  "keyboard_info": "keyboard_info",
+  "keyboard_layout": null,
+  "keyboard_subtype": null,
+  "keyboard_type": null,
+  "kill_chain": "kill_chain_phase",
+  "labels": null,
+  "lang": null,
+  "last_login_time": null,
+  "last_run_time": null,
+  "last_seen_time": null,
+  "lat": null,
+  "latency": null,
+  "ldap_cn": null,
+  "ldap_dn": null,
+  "ldap_person": "ldap_person",
+  "lease_dur": null,
+  "leave_time": null,
+  "length": null,
+  "license": null,
+  "lineage": null,
+  "load_balancer": "load_balancer",
+  "load_type": null,
+  "load_type_id": null,
+  "loaded_modules": null,
+  "location": "location",
+  "log_level": null,
+  "log_name": null,
+  "log_provider": null,
+  "log_type": null,
+  "log_type_id": null,
+  "log_version": null,
+  "logged_time": null,
+  "loggers": "logger",
+  "logon_process": "process",
+  "logon_type": null,
+  "logon_type_id": null,
+  "long": null,
+  "mac": null,
+  "malware": "malware",
+  "manager": "user",
+  "match_details": null,
+  "match_location": null,
+  "message": null,
+  "message_uid": null,
+  "metadata": "metadata",
+  "metrics": "metric",
+  "mime_type": null,
+  "model": null,
+  "modified_time": null,
+  "modifier": "user",
+  "module": "module",
+  "name": null,
+  "name_servers": null,
+  "namespace": null,
+  "namespace_pid": null,
+  "network_driver": null,
+  "network_endpoint": "network_endpoint",
+  "network_interfaces": "network_interface",
+  "next_run_time": null,
+  "nist": null,
+  "num_detections": null,
+  "num_files": null,
+  "num_folders": null,
+  "num_network_items": null,
+  "num_processes": null,
+  "num_registry_items": null,
+  "num_resolutions": null,
+  "num_skipped_items": null,
+  "num_trusted_items": null,
+  "num_violations": null,
+  "number": null,
+  "observables": "observable",
+  "office_location": null,
+  "opcode": null,
+  "opcode_id": null,
+  "open_mask": null,
+  "open_type": null,
+  "operation": null,
+  "opnum": null,
+  "orchestrator": null,
+  "org": "organization",
+  "original_time": null,
+  "os": "os",
+  "osint": "osint",
+  "ou_name": null,
+  "ou_uid": null,
+  "overall_score": null,
+  "owner": "user",
+  "package": "package",
+  "package_manager": null,
+  "packages": "package",
+  "packet_uid": null,
+  "packets": null,
+  "packets_in": null,
+  "packets_out": null,
+  "parent_folder": null,
+  "parent_process": "process",
+  "path": null,
+  "pattern_match": null,
+  "percentile": null,
+  "peripheral_device": "peripheral_device",
+  "permission": null,
+  "phase": null,
+  "phase_id": null,
+  "phone_number": null,
+  "phones": null,
+  "physical_height": null,
+  "physical_orientation": null,
+  "physical_width": null,
+  "pid": null,
+  "pod_uuid": null,
+  "policies": "policy",
+  "policy": "policy",
+  "port": null,
+  "postal_code": null,
+  "precision": null,
+  "prev_security_level": null,
+  "prev_security_level_id": null,
+  "prev_security_states": "security_state",
+  "priority": null,
+  "priority_id": null,
+  "privileges": null,
+  "process": "process",
+  "processed_time": null,
+  "product": "product",
+  "product_uid": null,
+  "profiles": null,
+  "project_uid": null,
+  "protocol_name": null,
+  "protocol_num": null,
+  "protocol_ver": null,
+  "protocol_ver_id": null,
+  "provider": null,
+  "proxy": "network_proxy",
+  "proxy_connection_info": "network_connection_info",
+  "proxy_endpoint": "network_proxy",
+  "proxy_http_request": "http_request",
+  "proxy_http_response": "http_response",
+  "proxy_tls": "tls",
+  "proxy_traffic": "network_traffic",
+  "purl": null,
+  "query": "dns_query",
+  "query_info": "query_info",
+  "query_result": null,
+  "query_result_id": null,
+  "query_string": null,
+  "query_time": null,
+  "ram_size": null,
+  "rate_limit": null,
+  "raw_data": null,
+  "raw_header": null,
+  "rcode": null,
+  "rcode_id": null,
+  "rdata": null,
+  "references": null,
+  "referrer": null,
+  "region": null,
+  "registrar": null,
+  "related_analytics": "analytic",
+  "related_events": "related_event",
+  "related_vulnerabilities": null,
+  "relay": "network_interface",
+  "release": null,
+  "remediation": "remediation",
+  "remote_display": "display",
+  "reply_to": null,
+  "reputation": "reputation",
+  "request": "request",
+  "requested_permissions": null,
+  "requirements": null,
+  "resource": "resource_details",
+  "resource_type": null,
+  "resources": "resource_details",
+  "resources_result": "resource_details",
+  "response": "response",
+  "response_time": null,
+  "risk_details": null,
+  "risk_level": null,
+  "risk_level_id": null,
+  "risk_score": null,
+  "rpc_interface": "rpc_interface",
+  "rule": "rule",
+  "run_state": null,
+  "run_state_id": null,
+  "runtime": null,
+  "samesite": null,
+  "sandbox": null,
+  "sans": "san",
+  "scale_factor": null,
+  "scan": "scan",
+  "schedule_uid": null,
+  "scheme": null,
+  "score": null,
+  "score_id": null,
+  "section_a": null,
+  "section_b": null,
+  "section_c": null,
+  "section_d": null,
+  "secure": null,
+  "security_descriptor": null,
+  "security_level": null,
+  "security_level_id": null,
+  "security_questions": null,
+  "security_states": "security_state",
+  "sensitivity": null,
+  "sequence": null,
+  "serial_number": null,
+  "server_ciphers": null,
+  "server_hassh": "hassh",
+  "service": "service",
+  "session": "session",
+  "severity": null,
+  "severity_id": null,
+  "share": null,
+  "share_type": null,
+  "share_type_id": null,
+  "short_desc": null,
+  "signature": "digital_signature",
+  "signatures": "digital_signature",
+  "size": null,
+  "smtp_from": null,
+  "smtp_hello": null,
+  "smtp_to": null,
+  "sni": null,
+  "sp_name": null,
+  "sp_ver": null,
+  "spf": null,
+  "src_endpoint": "network_endpoint",
+  "src_url": null,
+  "standards": null,
+  "start_address": null,
+  "start_line": null,
+  "start_time": null,
+  "state": null,
+  "state_id": null,
+  "status": null,
+  "status_code": null,
+  "status_detail": null,
+  "status_id": null,
+  "stratum": null,
+  "stratum_id": null,
+  "sub_technique": "sub_technique",
+  "subdomain": null,
+  "subdomains": null,
+  "subject": null,
+  "subnet": null,
+  "subnet_prefix": null,
+  "subnet_uid": null,
+  "supporting_data": null,
+  "surname": null,
+  "svc_name": null,
+  "system_call": null,
+  "table": "table",
+  "tactic": "tactic",
+  "tactics": "tactic",
+  "tag": null,
+  "tcp_flags": null,
+  "technique": "technique",
+  "tenant_uid": null,
+  "terminal": null,
+  "terminated_time": null,
+  "ticket": "ticket",
+  "tid": null,
+  "time": null,
+  "timezone_offset": null,
+  "title": null,
+  "tlp": null,
+  "tls": "tls",
+  "tls_extension_list": "tls_extension",
+  "to": null,
+  "total": null,
+  "traffic": "network_traffic",
+  "transaction_uid": null,
+  "transmit_time": null,
+  "tree_uid": null,
+  "ttl": null,
+  "tunnel_interface": "network_interface",
+  "tunnel_type": null,
+  "tunnel_type_id": null,
+  "type": null,
+  "type_id": null,
+  "type_name": null,
+  "type_uid": null,
+  "types": null,
+  "uid": null,
+  "uid_alt": null,
+  "unmapped": "object",
+  "url": "url",
+  "url_string": null,
+  "user": "user",
+  "user_agent": null,
+  "user_result": "user",
+  "users": "user",
+  "uuid": null,
+  "value": null,
+  "vector_string": null,
+  "vendor_name": null,
+  "verdict": null,
+  "verdict_id": null,
+  "version": null,
+  "vlan_uid": null,
+  "vpc_uid": null,
+  "vulnerabilities": "vulnerability",
+  "vulnerability": "vulnerability",
+  "web_resources": "web_resource",
+  "web_resources_result": "web_resource",
+  "whois": "whois",
+  "x_forwarded_for": null,
+  "x_originating_ip": null,
+  "xattributes": "object",
+  "zone": null
+ },
+ "enums": {
+  "severity_id": {
+   "0": "Unknown",
+   "1": "Informational",
+   "2": "Low",
+   "3": "Medium",
+   "4": "High",
+   "5": "Critical",
+   "6": "Fatal",
+   "99": "Other"
+  },
+  "status_id": {
+   "0": "Unknown",
+   "1": "Success",
+   "2": "Failure",
+   "99": "Other"
+  },
+  "confidentiality_id": {
+   "0": "Unknown",
+   "1": "Not Confidential",
+   "2": "Confidential",
+   "3": "Secret",
+   "4": "Top Secret",
+   "5": "Private",
+   "6": "Restricted",
+   "99": "Other"
+  }
+ },
+ "objects": {
+  "account": {
+   "name": null,
+   "uid": null,
+   "type": null,
+   "type_id": null,
+   "labels": null
+  },
+  "actor": {
+   "app_name": null,
+   "app_uid": null,
+   "authorizations": "authorization",
+   "idp": "idp",
+   "invoked_by": null,
+   "process": "process",
+   "session": "session",
+   "user": "user"
+  },
+  "affected_code": {
+   "end_line": null,
+   "file": "file",
+   "owner": "user",
+   "remediation": "remediation",
+   "start_line": null
+  },
+  "affected_package": {
+   "architecture": null,
+   "cpe_name": null,
+   "epoch": null,
+   "hash": "fingerprint",
+   "license": null,
+   "name": null,
+   "purl": null,
+   "release": null,
+   "vendor_name": null,
+   "type": null,
+   "type_id": null,
+   "version": null,
+   "fixed_in_version": null,
+   "package_manager": null,
+   "path": null,
+   "remediation": "remediation"
+  },
+  "agent": {
+   "type_id": null,
+   "type": null,
+   "uid": null,
+   "uid_alt": null,
+   "version": null,
+   "vendor_name": null,
+   "name": null,
+   "policies": "policy"
+  },
+  "analytic": {
+   "name": null,
+   "uid": null,
+   "category": null,
+   "desc": null,
+   "related_analytics": "analytic",
+   "type": null,
+   "type_id": null,
+   "version": null
+  },
+  "api": {
+   "group": "group",
+   "operation": null,
+   "request": "request",
+   "response": "response",
+   "service": "service",
+   "version": null
+  },
+  "attack": {
+   "tactic": "tactic",
+   "tactics": "tactic",
+   "technique": "technique",
+   "sub_technique": "sub_technique",
+   "version": null
+  },
+  "auth_factor": {
+   "factor_type": null,
+   "factor_type_id": null,
+   "device": "device",
+   "provider": null,
+   "is_totp": null,
+   "is_hotp": null,
+   "security_questions": null,
+   "phone_number": null,
+   "email_addr": null
+  },
+  "authorization": {
+   "decision": null,
+   "policy": "policy"
+  },
+  "autonomous_system": {
+   "number": null,
+   "name": null
+  },
+  "certificate": {
+   "created_time": null,
+   "expiration_time": null,
+   "fingerprints": "fingerprint",
+   "issuer": null,
+   "is_self_signed": null,
+   "serial_number": null,
+   "subject": null,
+   "uid": null,
+   "version": null
+  },
+  "cis_benchmark": {
+   "cis_controls": "cis_control",
+   "desc": null,
+   "name": null
+  },
+  "cis_benchmark_result": {
+   "desc": null,
+   "name": null,
+   "remediation": "remediation",
+   "rule": "rule"
+  },
+  "cis_control": {
+   "desc": null,
+   "name": null,
+   "version": null
+  },
+  "cis_csc": {
+   "control": null,
+   "version": null
+  },
+  "cloud": {
+   "account": "account",
+   "org": "organization",
+   "project_uid": null,
+   "provider": null,
+   "region": null,
+   "zone": null
+  },
+  "compliance": {
+   "compliance_references": "kb_article",
+   "compliance_standards": "kb_article",
+   "control": null,
+   "requirements": null,
+   "standards": null,
+   "status": null,
+   "status_code": null,
+   "status_detail": null,
+   "status_id": null
+  },
+  "container": {
+   "name": null,
+   "image": "image",
+   "runtime": null,
+   "uid": null,
+   "orchestrator": null,
+   "pod_uuid": null,
+   "tag": null,
+   "size": null,
+   "hash": "fingerprint",
+   "network_driver": null
+  },
+  "cve": {
+   "created_time": null,
+   "cvss": "cvss",
+   "cwe": "cwe",
+   "cwe_uid": null,
+   "cwe_url": null,
+   "desc": null,
+   "epss": "epss",
+   "modified_time": null,
+   "product": "product",
+   "references": null,
+   "title": null,
+   "type": null,
+   "uid": null
+  },
+  "cvss": {
+   "base_score": null,
+   "depth": null,
+   "metrics": "metric",
+   "overall_score": null,
+   "severity": null,
+   "vector_string": null,
+   "version": null
+  },
+  "cwe": {
+   "caption": null,
+   "src_url": null,
+   "uid": null
+  },
+  "d3f_tactic": {
+   "name": null,
+   "uid": null,
+   "src_url": null
+  },
+  "d3f_technique": {
+   "name": null,
+   "uid": null,
+   "src_url": null
+  },
+  "d3fend": {
+   "d3f_tactic": "d3f_tactic",
+   "d3f_technique": "d3f_technique",
+   "version": null
+  },
+  "data_classification": {
+   "category": null,
+   "category_id": null,
+   "confidentiality": null,
+   "confidentiality_id": null,
+   "policy": "policy"
+  },
+  "data_security": {
+   "category": null,
+   "category_id": null,
+   "confidentiality": null,
+   "confidentiality_id": null,
+   "policy": "policy",
+   "data_lifecycle_state": null,
+   "data_lifecycle_state_id": null,
+   "detection_pattern": null,
+   "detection_system": null,
+   "detection_system_id": null,
+   "pattern_match": null
+  },
+  "database": {
+   "name": null,
+   "uid": null,
+   "data_classification": "data_classification",
+   "created_time": null,
+   "modified_time": null,
+   "desc": null,
+   "size": null,
+   "groups": "group",
+   "type": null,
+   "type_id": null
+  },
+  "databucket": {
+   "name": null,
+   "uid": null,
+   "data_classification": "data_classification",
+   "created_time": null,
+   "modified_time": null,
+   "desc": null,
+   "size": null,
+   "file": "file",
+   "groups": "group",
+   "type": null,
+   "type_id": null
+  },
+  "dce_rpc": {
+   "command": null,
+   "command_response": null,
+   "flags": null,
+   "rpc_interface": "rpc_interface",
+   "opnum": null
+  },
+  "device": {
+   "name": null,
+   "uid": null,
+   "container": "container",
+   "namespace_pid": null,
+   "agent_list": "agent",
+   "domain": null,
+   "hostname": null,
+   "hw_info": "device_hw_info",
+   "instance_uid": null,
+   "interface_name": null,
+   "interface_uid": null,
+   "ip": null,
+   "location": "location",
+   "mac": null,
+   "os": "os",
+   "owner": "user",
+   "subnet_uid": null,
+   "type": null,
+   "type_id": null,
+   "vlan_uid": null,
+   "vpc_uid": null,
+   "zone": null,
+   "autoscale_uid": null,
+   "boot_time": null,
+   "created_time": null,
+   "desc": null,
+   "first_seen_time": null,
+   "groups": "group",
+   "hypervisor": null,
+   "image": "image",
+   "imei": null,
+   "is_compliant": null,
+   "is_managed": null,
+   "is_personal": null,
+   "is_trusted": null,
+   "last_seen_time": null,
+   "modified_time": null,
+   "network_interfaces": "network_interface",
+   "org": "organization",
+   "region": null,
+   "risk_level": null,
+   "risk_level_id": null,
+   "risk_score": null,
+   "subnet": null,
+   "uid_alt": null
+  },
+  "device_hw_info": {
+   "bios_date": null,
+   "bios_manufacturer": null,
+   "bios_ver": null,
+   "chassis": null,
+   "cpu_bits": null,
+   "cpu_count": null,
+   "cpu_cores": null,
+   "cpu_speed": null,
+   "cpu_type": null,
+   "desktop_display": "display",
+   "keyboard_info": "keyboard_info",
+   "ram_size": null,
+   "serial_number": null
+  },
+  "digital_signature": {
+   "algorithm": null,
+   "algorithm_id": null,
+   "certificate": "certificate",
+   "created_time": null,
+   "developer_uid": null,
+   "digest": "fingerprint",
+   "state": null,
+   "state_id": null
+  },
+  "display": {
+   "color_depth": null,
+   "physical_height": null,
+   "physical_orientation": null,
+   "physical_width": null,
+   "scale_factor": null
+  },
+  "dns_answer": {
+   "class": null,
+   "packet_uid": null,
+   "type": null,
+   "flag_ids": null,
+   "flags": null,
+   "rdata": null,
+   "ttl": null
+  },
+  "dns_query": {
+   "class": null,
+   "packet_uid": null,
+   "type": null,
+   "hostname": null,
+   "opcode": null,
+   "opcode_id": null
+  },
+  "domain_contact": {
+   "type_id": null,
+   "type": null,
+   "location": "location",
+   "email_addr": null,
+   "phone_number": null,
+   "name": null,
+   "uid": null
+  },
+  "email": {
+   "data_classification": "data_classification",
+   "cc": null,
+   "delivered_to": null,
+   "from": null,
+   "message_uid": null,
+   "raw_header": null,
+   "reply_to": null,
+   "size": null,
+   "smtp_from": null,
+   "smtp_to": null,
+   "subject": null,
+   "to": null,
+   "x_originating_ip": null,
+   "uid": null
+  },
+  "email_auth": {
+   "dkim_domain": null,
+   "dkim": null,
+   "dkim_signature": null,
+   "dmarc": null,
+   "dmarc_override": null,
+   "dmarc_policy": null,
+   "spf": null
+  },
+  "endpoint": {
+   "name": null,
+   "uid": null,
+   "container": "container",
+   "namespace_pid": null,
+   "agent_list": "agent",
+   "domain": null,
+   "hostname": null,
+   "hw_info": "device_hw_info",
+   "instance_uid": null,
+   "interface_name": null,
+   "interface_uid": null,
+   "ip": null,
+   "location": "location",
+   "mac": null,
+   "os": "os",
+   "owner": "user",
+   "subnet_uid": null,
+   "type": null,
+   "type_id": null,
+   "vlan_uid": null,
+   "vpc_uid": null,
+   "zone": null
+  },
+  "endpoint_connection": {
+   "code": null,
+   "network_endpoint": "network_endpoint"
+  },
+  "enrichment": {
+   "created_time": null,
+   "data": null,
+   "desc": null,
+   "name": null,
+   "provider": null,
+   "reputation": "reputation",
+   "short_desc": null,
+   "type": null,
+   "src_url": null,
+   "value": null
+  },
+  "epss": {
+   "created_time": null,
+   "percentile": null,
+   "score": null,
+   "version": null
+  },
+  "evidences": {
+   "actor": "actor",
+   "api": "api",
+   "container": "container",
+   "connection_info": "network_connection_info",
+   "data": null,
+   "database": "database",
+   "databucket": "databucket",
+   "device": "device",
+   "dst_endpoint": "network_endpoint",
+   "email": "email",
+   "file": "file",
+   "process": "process",
+   "query": "dns_query",
+   "src_endpoint": "network_endpoint",
+   "url": "url",
+   "user": "user",
+   "job": "job"
+  },
+  "extension": {
+   "name": null,
+   "uid": null,
+   "version": null
+  },
+  "feature": {
+   "name": null,
+   "uid": null,
+   "version": null
+  },
+  "file": {
+   "name": null,
+   "uid": null,
+   "data_classification": "data_classification",
+   "accessed_time": null,
+   "accessor": "user",
+   "attributes": null,
+   "company_name": null,
+   "confidentiality": null,
+   "confidentiality_id": null,
+   "created_time": null,
+   "creator": "user",
+   "desc": null,
+   "ext": null,
+   "hashes": "fingerprint",
+   "is_system": null,
+   "mime_type": null,
+   "modified_time": null,
+   "modifier": "user",
+   "owner": "user",
+   "parent_folder": null,
+   "path": null,
+   "product": "product",
+   "security_descriptor": null,
+   "signature": "digital_signature",
+   "size": null,
+   "type": null,
+   "type_id": null,
+   "version": null,
+   "xattributes": "object"
+  },
+  "finding": {
+   "created_time": null,
+   "desc": null,
+   "first_seen_time": null,
+   "last_seen_time": null,
+   "modified_time": null,
+   "product_uid": null,
+   "related_events": "related_event",
+   "remediation": "remediation",
+   "src_url": null,
+   "supporting_data": null,
+   "title": null,
+   "types": null,
+   "uid": null
+  },
+  "finding_info": {
+   "analytic": "analytic",
+   "attacks": "attack",
+   "created_time": null,
+   "data_sources": null,
+   "desc": null,
+   "first_seen_time": null,
+   "kill_chain": "kill_chain_phase",
+   "last_seen_time": null,
+   "modified_time": null,
+   "product_uid": null,
+   "related_events": "related_event",
+   "related_analytics": "analytic",
+   "src_url": null,
+   "title": null,
+   "types": null,
+   "uid": null
+  },
+  "fingerprint": {
+   "algorithm": null,
+   "algorithm_id": null,
+   "value": null
+  },
+  "firewall_rule": {
+   "name": null,
+   "uid": null,
+   "category": null,
+   "desc": null,
+   "type": null,
+   "version": null,
+   "condition": null,
+   "sensitivity": null,
+   "match_location": null,
+   "match_details": null,
+   "rate_limit": null,
+   "duration": null
+  },
+  "group": {
+   "name": null,
+   "uid": null,
+   "desc": null,
+   "domain": null,
+   "privileges": null,
+   "type": null
+  },
+  "hassh": {
+   "algorithm": null,
+   "fingerprint": "fingerprint"
+  },
+  "http_cookie": {
+   "domain": null,
+   "expiration_time": null,
+   "http_only": null,
+   "is_http_only": null,
+   "is_secure": null,
+   "name": null,
+   "path": null,
+   "samesite": null,
+   "secure": null,
+   "value": null
+  },
+  "http_header": {
+   "name": null,
+   "value": null
+  },
+  "http_request": {
+   "args": null,
+   "http_headers": "http_header",
+   "http_method": null,
+   "length": null,
+   "referrer": null,
+   "uid": null,
+   "url": "url",
+   "user_agent": null,
+   "version": null,
+   "x_forwarded_for": null
+  },
+  "http_response": {
+   "code": null,
+   "content_type": null,
+   "http_headers": "http_header",
+   "latency": null,
+   "length": null,
+   "message": null,
+   "status": null
+  },
+  "idp": {
+   "name": null,
+   "uid": null
+  },
+  "image": {
+   "name": null,
+   "uid": null,
+   "labels": null,
+   "path": null,
+   "tag": null
+  },
+  "ja4_fingerprint": {
+   "section_a": null,
+   "section_b": null,
+   "section_c": null,
+   "section_d": null,
+   "type": null,
+   "type_id": null,
+   "value": null
+  },
+  "job": {
+   "cmd_line": null,
+   "created_time": null,
+   "desc": null,
+   "file": "file",
+   "last_run_time": null,
+   "name": null,
+   "next_run_time": null,
+   "run_state": null,
+   "run_state_id": null,
+   "user": "user"
+  },
+  "kb_article": {
+   "avg_timespan": "timespan",
+   "install_state": null,
+   "install_state_id": null,
+   "title": null,
+   "uid": null,
+   "os": "os",
+   "severity": null,
+   "bulletin": null,
+   "product": "product",
+   "is_superseded": null,
+   "created_time": null,
+   "size": null,
+   "src_url": null,
+   "classification": null
+  },
+  "kernel": {
+   "is_system": null,
+   "name": null,
+   "path": null,
+   "system_call": null,
+   "type": null,
+   "type_id": null
+  },
+  "kernel_driver": {
+   "file": "file"
+  },
+  "keyboard_info": {
+   "function_keys": null,
+   "ime": null,
+   "keyboard_layout": null,
+   "keyboard_subtype": null,
+   "keyboard_type": null
+  },
+  "kill_chain_phase": {
+   "phase": null,
+   "phase_id": null
+  },
+  "ldap_person": {
+   "cost_center": null,
+   "created_time": null,
+   "deleted_time": null,
+   "email_addrs": null,
+   "employee_uid": null,
+   "given_name": null,
+   "hire_time": null,
+   "job_title": null,
+   "labels": null,
+   "last_login_time": null,
+   "ldap_cn": null,
+   "ldap_dn": null,
+   "leave_time": null,
+   "location": "location",
+   "manager": "user",
+   "modified_time": null,
+   "office_location": null,
+   "surname": null
+  },
+  "load_balancer": {
+   "name": null,
+   "uid": null,
+   "metrics": "metric",
+   "dst_endpoint": "network_endpoint",
+   "code": null,
+   "endpoint_connections": "endpoint_connection",
+   "classification": null,
+   "ip": null,
+   "status_detail": null,
+   "error_message": null,
+   "message": null
+  },
+  "location": {
+   "city": null,
+   "continent": null,
+   "coordinates": null,
+   "country": null,
+   "desc": null,
+   "geohash": null,
+   "is_on_premises": null,
+   "isp": null,
+   "lat": null,
+   "long": null,
+   "postal_code": null,
+   "provider": null,
+   "region": null
+  },
+  "logger": {
+   "name": null,
+   "uid": null,
+   "device": "device",
+   "log_level": null,
+   "log_name": null,
+   "log_provider": null,
+   "log_version": null,
+   "logged_time": null,
+   "product": "product",
+   "transmit_time": null,
+   "version": null
+  },
+  "malware": {
+   "name": null,
+   "uid": null,
+   "classification_ids": null,
+   "classifications": null,
+   "cves": "cve",
+   "path": null,
+   "provider": null
+  },
+  "managed_entity": {
+   "name": null,
+   "uid": null,
+   "data": null,
+   "type": null,
+   "type_id": null,
+   "device": "device",
+   "email": "email",
+   "group": "group",
+   "org": "organization",
+   "policy": "policy",
+   "user": "user",
+   "version": null
+  },
+  "metadata": {
+   "data_classification": "data_classification",
+   "correlation_uid": null,
+   "event_code": null,
+   "extension": "extension",
+   "extensions": "extension",
+   "labels": null,
+   "log_level": null,
+   "log_name": null,
+   "log_provider": null,
+   "log_version": null,
+   "logged_time": null,
+   "modified_time": null,
+   "loggers": "logger",
+   "original_time": null,
+   "processed_time": null,
+   "product": "product",
+   "profiles": null,
+   "sequence": null,
+   "tenant_uid": null,
+   "uid": null,
+   "version": null
+  },
+  "metric": {
+   "name": null,
+   "value": null
+  },
+  "module": {
+   "base_address": null,
+   "file": "file",
+   "function_name": null,
+   "load_type": null,
+   "load_type_id": null,
+   "start_address": null,
+   "type": null
+  },
+  "network_connection_info": {
+   "boundary": null,
+   "boundary_id": null,
+   "direction": null,
+   "direction_id": null,
+   "protocol_name": null,
+   "protocol_num": null,
+   "protocol_ver": null,
+   "protocol_ver_id": null,
+   "session": "session",
+   "tcp_flags": null,
+   "uid": null
+  },
+  "network_endpoint": {
+   "name": null,
+   "uid": null,
+   "container": "container",
+   "namespace_pid": null,
+   "agent_list": "agent",
+   "domain": null,
+   "hostname": null,
+   "hw_info": "device_hw_info",
+   "instance_uid": null,
+   "interface_name": null,
+   "interface_uid": null,
+   "ip": null,
+   "location": "location",
+   "mac": null,
+   "os": "os",
+   "owner": "user",
+   "subnet_uid": null,
+   "type": null,
+   "type_id": null,
+   "vlan_uid": null,
+   "vpc_uid": null,
+   "zone": null,
+   "autonomous_system": "autonomous_system",
+   "intermediate_ips": null,
+   "proxy_endpoint": "network_proxy",
+   "port": null,
+   "svc_name": null
+  },
+  "network_interface": {
+   "name": null,
+   "uid": null,
+   "hostname": null,
+   "ip": null,
+   "mac": null,
+   "namespace": null,
+   "subnet_prefix": null,
+   "type": null,
+   "type_id": null
+  },
+  "network_proxy": {
+   "name": null,
+   "uid": null,
+   "container": "container",
+   "namespace_pid": null,
+   "agent_list": "agent",
+   "domain": null,
+   "hostname": null,
+   "hw_info": "device_hw_info",
+   "instance_uid": null,
+   "interface_name": null,
+   "interface_uid": null,
+   "ip": null,
+   "location": "location",
+   "mac": null,
+   "os": "os",
+   "owner": "user",
+   "subnet_uid": null,
+   "type": null,
+   "type_id": null,
+   "vlan_uid": null,
+   "vpc_uid": null,
+   "zone": null,
+   "autonomous_system": "autonomous_system",
+   "intermediate_ips": null,
+   "proxy_endpoint": "network_proxy",
+   "port": null,
+   "svc_name": null
+  },
+  "network_traffic": {
+   "bytes": null,
+   "bytes_in": null,
+   "bytes_out": null,
+   "packets": null,
+   "packets_in": null,
+   "packets_out": null,
+   "chunks": null,
+   "chunks_in": null,
+   "chunks_out": null
+  },
+  "object": {},
+  "observable": {
+   "name": null,
+   "reputation": "reputation",
+   "type": null,
+   "type_id": null,
+   "value": null
+  },
+  "organization": {
+   "name": null,
+   "uid": null,
+   "ou_name": null,
+   "ou_uid": null
+  },
+  "os": {
+   "build": null,
+   "country": null,
+   "cpe_name": null,
+   "cpu_bits": null,
+   "edition": null,
+   "lang": null,
+   "name": null,
+   "sp_name": null,
+   "sp_ver": null,
+   "type": null,
+   "type_id": null,
+   "version": null
+  },
+  "osint": {
+   "name": null,
+   "uid": null,
+   "type_id": null,
+   "type": null,
+   "value": null,
+   "tlp": null,
+   "confidence_id": null,
+   "confidence": null,
+   "vendor_name": null,
+   "src_url": null,
+   "comment": null,
+   "email": "email",
+   "email_auth": "email_auth",
+   "kill_chain": "kill_chain_phase",
+   "attacks": "attack",
+   "vulnerabilities": "vulnerability",
+   "signatures": "digital_signature",
+   "subdomains": null,
+   "answers": "dns_answer",
+   "whois": "whois",
+   "autonomous_system": "autonomous_system",
+   "location": "location"
+  },
+  "package": {
+   "architecture": null,
+   "cpe_name": null,
+   "epoch": null,
+   "hash": "fingerprint",
+   "license": null,
+   "name": null,
+   "purl": null,
+   "release": null,
+   "vendor_name": null,
+   "type": null,
+   "type_id": null,
+   "version": null
+  },
+  "peripheral_device": {
+   "name": null,
+   "uid": null,
+   "class": null,
+   "model": null,
+   "serial_number": null,
+   "vendor_name": null
+  },
+  "policy": {
+   "name": null,
+   "uid": null,
+   "desc": null,
+   "group": "group",
+   "version": null,
+   "is_applied": null
+  },
+  "process": {
+   "name": null,
+   "uid": null,
+   "container": "container",
+   "namespace_pid": null,
+   "cmd_line": null,
+   "created_time": null,
+   "file": "file",
+   "integrity": null,
+   "integrity_id": null,
+   "lineage": null,
+   "loaded_modules": null,
+   "parent_process": "process",
+   "pid": null,
+   "sandbox": null,
+   "session": "session",
+   "terminated_time": null,
+   "tid": null,
+   "user": "user",
+   "xattributes": "object"
+  },
+  "product": {
+   "name": null,
+   "uid": null,
+   "data_classification": "data_classification",
+   "feature": "feature",
+   "cpe_name": null,
+   "lang": null,
+   "path": null,
+   "url_string": null,
+   "vendor_name": null,
+   "version": null
+  },
+  "query_info": {
+   "name": null,
+   "uid": null,
+   "query_time": null,
+   "query_string": null,
+   "data": null,
+   "bytes": null
+  },
+  "related_event": {
+   "attacks": "attack",
+   "kill_chain": "kill_chain_phase",
+   "observables": "observable",
+   "product_uid": null,
+   "type": null,
+   "type_name": null,
+   "type_uid": null,
+   "uid": null
+  },
+  "remediation": {
+   "desc": null,
+   "references": null,
+   "kb_articles": null,
+   "kb_article_list": "kb_article"
+  },
+  "reputation": {
+   "base_score": null,
+   "provider": null,
+   "score": null,
+   "score_id": null
+  },
+  "request": {
+   "containers": "container",
+   "data": null,
+   "flags": null,
+   "uid": null
+  },
+  "resource_details": {
+   "name": null,
+   "uid": null,
+   "data_classification": "data_classification",
+   "data": null,
+   "labels": null,
+   "type": null,
+   "agent_list": "agent",
+   "cloud_partition": null,
+   "criticality": null,
+   "group": "group",
+   "namespace": null,
+   "owner": "user",
+   "region": null,
+   "version": null
+  },
+  "response": {
+   "code": null,
+   "containers": "container",
+   "data": null,
+   "error": null,
+   "error_message": null,
+   "flags": null,
+   "message": null
+  },
+  "rpc_interface": {
+   "ack_reason": null,
+   "ack_result": null,
+   "uuid": null,
+   "version": null
+  },
+  "rule": {
+   "name": null,
+   "uid": null,
+   "category": null,
+   "desc": null,
+   "type": null,
+   "version": null
+  },
+  "san": {
+   "name": null,
+   "type": null
+  },
+  "scan": {
+   "name": null,
+   "uid": null,
+   "type": null,
+   "type_id": null
+  },
+  "security_state": {
+   "state": null,
+   "state_id": null
+  },
+  "service": {
+   "name": null,
+   "uid": null,
+   "labels": null,
+   "version": null
+  },
+  "session": {
+   "count": null,
+   "created_time": null,
+   "credential_uid": null,
+   "expiration_time": null,
+   "expiration_reason": null,
+   "is_remote": null,
+   "is_mfa": null,
+   "is_vpn": null,
+   "issuer": null,
+   "terminal": null,
+   "uid": null,
+   "uid_alt": null,
+   "uuid": null
+  },
+  "sub_technique": {
+   "name": null,
+   "uid": null,
+   "src_url": null
+  },
+  "table": {
+   "name": null,
+   "uid": null,
+   "created_time": null,
+   "modified_time": null,
+   "desc": null,
+   "size": null,
+   "groups": "group"
+  },
+  "tactic": {
+   "name": null,
+   "uid": null,
+   "src_url": null
+  },
+  "technique": {
+   "name": null,
+   "uid": null,
+   "src_url": null
+  },
+  "ticket": {
+   "src_url": null,
+   "uid": null,
+   "type": null,
+   "type_id": null,
+   "title": null
+  },
+  "timespan": {
+   "duration": null,
+   "duration_days": null,
+   "duration_hours": null,
+   "duration_mins": null,
+   "duration_months": null,
+   "duration_secs": null,
+   "duration_weeks": null,
+   "duration_years": null,
+   "type": null,
+   "type_id": null
+  },
+  "tls": {
+   "alert": null,
+   "certificate": "certificate",
+   "certificate_chain": null,
+   "cipher": null,
+   "client_ciphers": null,
+   "extension_list": "tls_extension",
+   "tls_extension_list": "tls_extension",
+   "handshake_dur": null,
+   "ja3_hash": "fingerprint",
+   "ja3s_hash": "fingerprint",
+   "key_length": null,
+   "sans": "san",
+   "server_ciphers": null,
+   "sni": null,
+   "version": null
+  },
+  "tls_extension": {
+   "data": null,
+   "type": null,
+   "type_id": null
+  },
+  "url": {
+   "categories": null,
+   "category_ids": null,
+   "domain": null,
+   "hostname": null,
+   "path": null,
+   "port": null,
+   "query_string": null,
+   "resource_type": null,
+   "scheme": null,
+   "subdomain": null,
+   "url_string": null
+  },
+  "user": {
+   "name": null,
+   "uid": null,
+   "account": "account",
+   "credential_uid": null,
+   "domain": null,
+   "email_addr": null,
+   "full_name": null,
+   "groups": "group",
+   "ldap_person": "ldap_person",
+   "org": "organization",
+   "risk_level": null,
+   "risk_level_id": null,
+   "risk_score": null,
+   "type": null,
+   "type_id": null,
+   "uid_alt": null
+  },
+  "vulnerability": {
+   "affected_code": "affected_code",
+   "affected_packages": "affected_package",
+   "cve": "cve",
+   "cwe": "cwe",
+   "desc": null,
+   "first_seen_time": null,
+   "fix_available": null,
+   "kb_articles": null,
+   "kb_article_list": "kb_article",
+   "is_exploit_available": null,
+   "is_fix_available": null,
+   "last_seen_time": null,
+   "packages": "package",
+   "references": null,
+   "related_vulnerabilities": null,
+   "remediation": "remediation",
+   "severity": null,
+   "title": null,
+   "vendor_name": null
+  },
+  "web_resource": {
+   "name": null,
+   "uid": null,
+   "data_classification": "data_classification",
+   "data": null,
+   "labels": null,
+   "type": null,
+   "desc": null,
+   "url_string": null
+  },
+  "whois": {
+   "autonomous_system": "autonomous_system",
+   "domain_contacts": "domain_contact",
+   "created_time": null,
+   "dnssec_status_id": null,
+   "dnssec_status": null,
+   "domain": null,
+   "email_addr": null,
+   "last_seen_time": null,
+   "name_servers": null,
+   "phone_number": null,
+   "registrar": null,
+   "status": null,
+   "subdomains": null,
+   "subnet": null
+  }
+ }
+}

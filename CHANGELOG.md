@@ -5,6 +5,50 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **OCSF event mappings corrected against OCSF 1.3.0.** 14 of the 32 event
+  types pointed at a class that does not exist under that number, or at the
+  wrong activity. Records written with the old `ocsf_class_uid` /
+  `ocsf_activity_id` can be fixed at export time from `event_type`.
+  - `EVENT_FILE_ACCESS`: 4010/1 (Network File Activity: Upload) → 1001/2 (File System Activity: Read)
+  - `EVENT_POLICY_CHANGE`: 5001/2 (Device Inventory Info) → 6003/3 (API Activity: Update)
+  - `EVENT_PRIVILEGE_USE`: 3002/3 (Authentication: Authentication Ticket) → 3003/1 (Authorize Session: Assign Privileges)
+  - `EVENT_CONFIG_CHANGE`: 5002/1 (Device Config State) → 6003/3 (API Activity: Update)
+  - `EVENT_DATA_EXPORT`: 3005/5 (User Access Management, no activity 5) → 6005/1 (Datastore Activity: Read)
+  - `EVENT_CONTEXT_ACCESS`: 3005/1 → 6005/1 (Datastore Activity: Read)
+  - `EVENT_GUARDRAIL_CHECK`: 5001/1 → 2004/1 (Detection Finding: Create)
+  - `EVENT_RESOURCE_ACCESS`, `EVENT_MCP_PING`, `EVENT_TOOL_LIST`, `EVENT_RESOURCE_LIST`,
+    `EVENT_PROMPT_LIST`: API Activity 3 (Update) → 2 (Read)
+  - `EVENT_RESOURCE_READ`: 3005/1 → 6003/2 (API Activity: Read)
+  - `EVENT_TRANSPORT_ERROR`: Network Activity 5 (Refuse) → 4 (Fail)
+- **OTel operation names.** `EVENT_CONTEXT_ACCESS` is `retrieval` (was
+  `embeddings`); `EVENT_MCP_INITIALIZE` / `EVENT_MCP_INITIALIZED` no longer
+  claim `create_agent`. MCP events map to `mcp.method.name` instead.
+- OTel field mappings: `gen_ai.provider.name` (was `gen_ai.system`),
+  `deployment.environment.name`, `gen_ai.response.time_to_first_chunk`;
+  dropped `gen_ai.usage.total_tokens`, which OTel does not define.
+- OCSF field mappings: `time` exports as epoch milliseconds, `environment`
+  goes to `metadata.labels` (OCSF has no environment field), and exporters
+  set `category_uid` and `type_uid`.
+- ECS field mappings: `parent_span_id`, `session_id`, `client_id` and
+  `server_id` go to `labels.*` (the targets did not exist in ECS 8.17).
+
+### Added
+
+- `get_ocsf_severity_id()` / `SEVERITY_TO_OCSF_SEVERITY`. Lokryn severity
+  was documented as matching OCSF `severity_id` 1-8 exactly; OCSF only has
+  1 Informational to 6 Fatal, so a straight copy exported INFO as "Low" and
+  ERROR as "Critical".
+- `get_mcp_method_name()` / `MCP_METHOD_NAMES`: EventType → OTel
+  `mcp.method.name`.
+- `tests/test_standards.py` checks every OCSF class, activity, enum value and
+  field path, every OTel attribute and operation name, and every ECS field
+  against snapshots of the upstream schemas (`tests/reference/`, rebuilt by
+  `scripts/vendor_reference.py`).
+
 ## [0.2.1] - Unreleased
 
 ### Fixed
