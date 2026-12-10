@@ -199,33 +199,32 @@ record = new_log_request(
 assert record.otel_operation_name == "chat"
 ```
 
-### Export to OCSF
+### Export to OCSF or OpenTelemetry
 
 ```python
 from lokryn_compliance_log import (
     EVENT_LOGIN,
     OUTCOME_FAILURE_UNAUTHORIZED,
     SEVERITY_WARNING,
-    get_ocsf_severity_id,
-    get_ocsf_status_id,
     new_log_request,
+    to_ocsf,
+    to_otel_attributes,
 )
 
 record = new_log_request(
     EVENT_LOGIN, outcome=OUTCOME_FAILURE_UNAUTHORIZED, severity=SEVERITY_WARNING, actor_id="u-1"
 )
-ocsf = {
-    "class_uid": record.ocsf_class_uid,
-    "activity_id": record.ocsf_activity_id,
-    "category_uid": record.ocsf_class_uid // 1000,
-    "type_uid": record.ocsf_class_uid * 100 + record.ocsf_activity_id,
-    "severity_id": get_ocsf_severity_id(record.severity),
-    "status_id": get_ocsf_status_id(record.outcome),
-    "time": record.time.ToMilliseconds(),
-    "actor": {"user": {"uid": record.actor_id}},
-}
-assert (ocsf["type_uid"], ocsf["severity_id"], ocsf["status_id"]) == (300201, 3, 2)
+event = to_ocsf(record)  # OCSF 1.3.0 Authentication: Logon, JSON-ready
+assert (event["type_uid"], event["severity_id"], event["status_id"]) == (300201, 3, 2)
+assert event["actor"]["user"]["uid"] == "u-1"
+
+attrs = to_otel_attributes(record)  # OTel span attributes
+assert attrs["user.id"] == "u-1"
 ```
+
+`to_ocsf()` derives the class and activity from `event_type`, so records
+stamped by an older release export with the current mapping. Payloads and
+fields OCSF has no place for go under `unmapped`.
 
 Complete records in JSON are in [`examples/`](examples/); field-by-field
 mappings for OCSF, OTel GenAI, Elastic ECS and Splunk CIM, plus platform

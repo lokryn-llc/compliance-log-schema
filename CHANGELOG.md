@@ -44,6 +44,18 @@ Includes the unreleased 0.2.1 fixes below; 0.2.1 was never published.
 
 ### Added
 
+- `LogRequest.event_id` (field 32): a unique id per record, UUIDv7 by
+  default, for de-duplication and for ledgers or other records to point at.
+  Exports as OCSF `metadata.uid` and ECS `event.id`.
+- `MCPPayload.method` (field 11): the MCP JSON-RPC method, exported as OTel
+  `mcp.method.name`.
+- `stamp()` fills `event_id` (new `uuid7()`) and `mcp.method` when empty;
+  `problems()` reports a missing `event_id`.
+- The release workflow pushes the module to the Buf Schema Registry
+  (`buf.build/lokryn/compliance-log-schema`) when a `BUF_TOKEN` secret is set.
+- Reference exporters `to_ocsf()` (OCSF 1.3.0 event) and
+  `to_otel_attributes()` (OTel GenAI/MCP span attributes). Tests check every
+  name they emit against the vendored standards.
 - `get_ocsf_severity_id()` / `SEVERITY_TO_OCSF_SEVERITY`. Lokryn severity
   was documented as matching OCSF `severity_id` 1-8 exactly; OCSF only has
   1 Informational to 6 Fatal, so a straight copy exported INFO as "Low" and
