@@ -1,0 +1,4 @@
+ (ó.0:execute_toolB­’”­HURagent-assistant-001Zagentbtool-executorj
+productionrtools/database_queryz)Executed database query tool successfully‚trace-llm-abc123Šspan-tool-002’span-llm-001šchat-session-xyz¢SOC2¢data-access¢PCIª$
+1.0.0lokryn-tools2.0.0"Lokryn²”r‘
+call_001database_queryE{"query": "SELECT id, email FROM users WHERE active = true LIMIT 10"}".{"rows_returned": 10, "execution_time_ms": 45}

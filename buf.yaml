@@ -2,6 +2,10 @@ version: v2
 modules:
   - path: .
     name: buf.build/lokryn/compliance-log-schema
+    # A local virtualenv contains grpc_tools' copies of the well-known types,
+    # which buf would otherwise pick up as conflicting definitions.
+    excludes:
+      - .venv
 lint:
   use:
     - STANDARD

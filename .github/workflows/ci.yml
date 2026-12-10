@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.12", "3.13"]
+        python-version: ["3.10", "3.12", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,14 +18,35 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: pytest -q
+
+  # The declared floor must actually work: the generated code refuses older
+  # protobuf runtimes, so test against exactly the minimum.
+  min-protobuf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -e ".[dev]" "protobuf==6.33.2"
+      - run: pytest -q
+
   buf:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: bufbuild/buf-action@v1
         with:
-          lint: true
-          breaking: ${{ github.event_name == 'pull_request' }}
-          breaking_against: "${{ github.event.repository.clone_url }}#branch=main"
-          push: false
-          pr_comment: false
+          setup_only: true
+      - run: buf lint
+      - run: buf format --diff --exit-code
+      - name: No breaking change against main
+        if: github.event_name == 'pull_request'
+        run: buf breaking --against "${{ github.event.repository.clone_url }}#branch=main"
+      - name: No breaking change against the last release
+        run: |
+          tag=$(git tag --list 'v*' --sort=-v:refname | head -n1)
+          echo "checking against $tag"
+          buf breaking --against ".git#tag=$tag"

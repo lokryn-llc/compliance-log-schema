@@ -11,6 +11,12 @@ from lokryn_compliance_log.mappings import (
     get_mcp_method_name,
     MCP_METHOD_NAMES,
 )
+from lokryn_compliance_log.records import (
+    SCHEMA_VERSION,
+    new_log_request,
+    problems,
+    stamp,
+)
 from lokryn_compliance_log.v1.logentry_pb2 import (
     # Messages
     LogRequest,
@@ -87,6 +93,11 @@ from lokryn_compliance_log.v1.logentry_pb2 import (
 )
 
 __all__ = [
+    # Write-time helpers
+    "SCHEMA_VERSION",
+    "new_log_request",
+    "problems",
+    "stamp",
     # Mappings
     "EVENT_TYPE_MAPPINGS",
     "get_mapping",

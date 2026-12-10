@@ -27,237 +27,229 @@ One format. Drop-in ready for any logging system. Built for compliance teams to 
 pip install lokryn-compliance-log
 ```
 
-### Buf (For generating other languages)
+Requires Python 3.10+ and `protobuf>=6.33.2`.
 
-Add to your `buf.yaml`:
+### Other languages (Buf)
 
-```yaml
-deps:
-  - buf.build/lokryn/compliance-log-schema
-```
-
-Then run:
+The schema is a single file, [`proto/logentry.proto`](proto/logentry.proto),
+package `lokryn.compliance.v1`. Generate code for any language with
+[Buf](https://buf.build/) or `protoc`:
 
 ```bash
-buf mod update
-buf generate
+buf generate --template buf.gen.yaml
 ```
 
 ---
 
-## Schema Overview
+## Schema overview
+
+One message, `LogRequest`, describes one auditable event. The canonical
+classification is `event_type`, `outcome`, `severity` and `sensitivity`; the
+`ocsf_*` and `otel_operation_name` fields are copies derived from
+`event_type` so exports need no lookup (fill them with `stamp()`, below).
+
+| Group | Fields |
+|---|---|
+| Classification | `event_type`, `outcome`, `severity`, `sensitivity` |
+| Derived (write time) | `ocsf_class_uid`, `ocsf_activity_id`, `otel_operation_name` |
+| Occurrence | `time`, `duration_ms` |
+| Identity | `actor_id`, `actor_type` |
+| Context | `component`, `environment`, `resource`, `message` |
+| Correlation | `trace_id`, `span_id`, `parent_span_id`, `session_id` |
+| Compliance | `policy_tags` |
+| Metadata | `metadata` (`schema_version`, `product_name`, `product_version`, `vendor_name`) |
+| Payload (one of) | `genai` (`GenAIPayload`), `mcp` (`MCPPayload`), `data` (free-form `Struct`) |
+| Audit trail | `client_id`, `client_version`, `server_id`, `server_version`, `request_size_bytes`, `response_size_bytes`, `geo_region` |
 
 ### EventType
 
-What happened.
+| Range | Events |
+|---|---|
+| Traditional (1-12) | `EVENT_LOGIN`, `EVENT_LOGOUT`, `EVENT_FILE_ACCESS`, `EVENT_POLICY_CHANGE`, `EVENT_PRIVILEGE_USE`, `EVENT_CONFIG_CHANGE`, `EVENT_DATA_EXPORT`, `EVENT_NETWORK_CONNECTION`, `EVENT_PROCESS_START`, `EVENT_PROCESS_STOP`, `EVENT_USER_MANAGEMENT`, `EVENT_RESOURCE_ACCESS` |
+| AI / agent (20-26) | `EVENT_TOOL_INVOCATION`, `EVENT_MODEL_INFERENCE`, `EVENT_AGENT_DECISION`, `EVENT_DELEGATION`, `EVENT_CONTEXT_ACCESS`, `EVENT_PROMPT_EXECUTION`, `EVENT_GUARDRAIL_CHECK` |
+| MCP (30-42) | `EVENT_MCP_INITIALIZE`, `EVENT_MCP_INITIALIZED`, `EVENT_MCP_PING`, `EVENT_MCP_SHUTDOWN`, `EVENT_TOOL_LIST`, `EVENT_RESOURCE_LIST`, `EVENT_PROMPT_LIST`, `EVENT_RESOURCE_READ`, `EVENT_SAMPLING_REQUEST`, `EVENT_SAMPLING_RESPONSE`, `EVENT_TRANSPORT_CONNECT`, `EVENT_TRANSPORT_DISCONNECT`, `EVENT_TRANSPORT_ERROR` |
 
-| Event | Description |
-|-------|-------------|
-| `EVENT_LOGIN` | User authentication |
-| `EVENT_LOGOUT` | Session termination |
-| `EVENT_FILE_ACCESS` | File read/write/delete |
-| `EVENT_POLICY_CHANGE` | Security policy modification |
-| `EVENT_PRIVILEGE_USE` | Elevated permission usage |
-| `EVENT_CONFIG_CHANGE` | System configuration change |
-| `EVENT_DATA_EXPORT` | Data leaving the system |
-| `EVENT_NETWORK_CONNECTION` | Network activity |
-| `EVENT_PROCESS_START` | Process execution |
-| `EVENT_PROCESS_STOP` | Process termination |
-| `EVENT_USER_MANAGEMENT` | User account changes |
-| `EVENT_RESOURCE_ACCESS` | Generic resource access |
-
-#### AI/Agent Events
-
-| Event | Description |
-|-------|-------------|
-| `EVENT_TOOL_INVOCATION` | MCP tool call, function call, API invocation |
-| `EVENT_MODEL_INFERENCE` | LLM API call (completion, embedding, etc.) |
-| `EVENT_AGENT_DECISION` | Autonomous decision point (branching, action selection) |
-| `EVENT_DELEGATION` | Agent delegating to sub-agent or another system |
-| `EVENT_CONTEXT_ACCESS` | RAG retrieval, memory access, context window operations |
-| `EVENT_PROMPT_EXECUTION` | Prompt template execution |
-| `EVENT_GUARDRAIL_CHECK` | Safety/guardrail evaluation (pass/fail) |
+Each maps to an OCSF 1.3.0 class and activity, and where one applies an OTel
+`gen_ai.operation.name` and `mcp.method.name`; see
+[`mappings/`](mappings/standards/).
 
 ### Severity
 
-How important is this event. Follows [RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424) syslog levels.
-
-| Level | Value | When to Use |
-|-------|-------|-------------|
-| `SEVERITY_DEBUG` | 1 | Detailed debugging |
-| `SEVERITY_INFO` | 2 | Normal operations |
-| `SEVERITY_NOTICE` | 3 | Significant but normal |
-| `SEVERITY_WARNING` | 4 | Something's off |
-| `SEVERITY_ERROR` | 5 | Operation failed |
-| `SEVERITY_CRITICAL` | 6 | System component failing |
-| `SEVERITY_ALERT` | 7 | Immediate action needed |
-| `SEVERITY_EMERGENCY` | 8 | System unusable |
+[RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424) levels numbered
+upward: `SEVERITY_DEBUG` (1), `INFO` (2), `NOTICE` (3), `WARNING` (4),
+`ERROR` (5), `CRITICAL` (6), `ALERT` (7), `EMERGENCY` (8). These are not
+OCSF `severity_id` values; convert with `get_ocsf_severity_id()`.
 
 ### Outcome
 
-Did it work?
-
-| Outcome | Description |
-|---------|-------------|
-| `OUTCOME_SUCCESS` | Operation completed |
-| `OUTCOME_FAILURE_UNAUTHORIZED` | Authentication failed |
-| `OUTCOME_FAILURE_DENIED` | Authorization failed |
-| `OUTCOME_FAILURE_ERROR` | System/application error |
-| `OUTCOME_PARTIAL` | Partially completed |
+`OUTCOME_SUCCESS` (1), `OUTCOME_FAILURE_UNAUTHORIZED` (2, authentication
+failed), `OUTCOME_FAILURE_DENIED` (3, authorization failed),
+`OUTCOME_FAILURE_ERROR` (4), `OUTCOME_OTHER` (99). Every `FAILURE_*` value
+exports as OCSF `status_id` 2.
 
 ### Sensitivity
 
-How sensitive is the data involved?
-
-| Level | Description |
-|-------|-------------|
-| `SENSITIVITY_PUBLIC` | No restrictions |
-| `SENSITIVITY_INTERNAL` | Internal use only |
-| `SENSITIVITY_CONFIDENTIAL` | Need-to-know basis |
-| `SENSITIVITY_RESTRICTED` | Regulatory/contractual restrictions |
-| `SENSITIVITY_HIGHLY_RESTRICTED` | Maximum protection (PII, PHI, PCI) |
+Matches OCSF `confidentiality_id`: `SENSITIVITY_PUBLIC` (1),
+`SENSITIVITY_CONFIDENTIAL` (2), `SENSITIVITY_SECRET` (3),
+`SENSITIVITY_TOP_SECRET` (4), plus `SENSITIVITY_PUBLIC_INTERNAL` (10), which
+exports as 1.
 
 ---
 
-## LogEntry Message
+## Usage
 
-The core message structure:
-
-```protobuf
-message LogEntry {
-  EventType event_type   = 1;
-  Outcome outcome        = 2;
-  Severity severity      = 3;
-  string actor_id        = 4;   // Who did it (user, service, agent)
-  string component       = 5;   // What system component
-  string environment     = 6;   // prod, staging, dev
-  string resource        = 7;   // What was accessed/modified
-  string message         = 8;   // Human-readable description
-  bytes payload          = 9;   // Structured data (JSON/CBOR)
-  repeated string policy_tags = 10;  // Compliance tags (PCI, HIPAA, etc.)
-  Sensitivity sensitivity = 11;
-}
-```
-
----
-
-## Usage Examples
-
-### Python
+### Log an MCP tool call
 
 ```python
 from lokryn_compliance_log import (
-    LogEntry,
     EVENT_TOOL_INVOCATION,
     OUTCOME_SUCCESS,
-    SEVERITY_INFO,
     SENSITIVITY_CONFIDENTIAL,
+    SEVERITY_INFO,
+    MCPPayload,
+    new_log_request,
+    problems,
 )
 
-# Log an MCP tool call
-log = LogEntry(
-    event_type=EVENT_TOOL_INVOCATION,
+record = new_log_request(
+    EVENT_TOOL_INVOCATION,
     outcome=OUTCOME_SUCCESS,
     severity=SEVERITY_INFO,
+    sensitivity=SENSITIVITY_CONFIDENTIAL,
     actor_id="agent-001",
+    actor_type="agent",
     component="mcp-client",
     environment="production",
     resource="tools/database_query",
     message="Executed database query tool",
-    payload=b'{"query": "SELECT * FROM users", "rows_returned": 42}',
     policy_tags=["SOC2", "data-access"],
-    sensitivity=SENSITIVITY_CONFIDENTIAL,
+    mcp=MCPPayload(tool_name="database_query", protocol_version="2025-11-25"),
 )
+record.mcp.tool_arguments.update({"query": "SELECT count(*) FROM users"})
 
-# Serialize
-data = log.SerializeToString()
+assert problems(record) == []          # complete enough to be audit evidence
+assert record.ocsf_class_uid == 6003   # API Activity, filled by new_log_request
+data = record.SerializeToString()
 ```
 
-### Logging a Guardrail Check
+`new_log_request()` sets `time` (now, UTC), the derived OCSF/OTel fields, and
+`metadata.schema_version`. For a record built another way, call
+`stamp(record)` before writing it.
+
+### Log a guardrail block
 
 ```python
 from lokryn_compliance_log import (
-    LogEntry,
     EVENT_GUARDRAIL_CHECK,
     OUTCOME_FAILURE_DENIED,
+    SENSITIVITY_SECRET,
     SEVERITY_WARNING,
-    SENSITIVITY_HIGHLY_RESTRICTED,
+    new_log_request,
 )
 
-log = LogEntry(
-    event_type=EVENT_GUARDRAIL_CHECK,
+record = new_log_request(
+    EVENT_GUARDRAIL_CHECK,
     outcome=OUTCOME_FAILURE_DENIED,
     severity=SEVERITY_WARNING,
+    sensitivity=SENSITIVITY_SECRET,
     actor_id="agent-001",
     component="safety-filter",
-    environment="production",
     resource="guardrails/pii-detection",
     message="PII detected in agent output, blocked",
-    payload=b'{"rule": "ssn-pattern", "action": "block"}',
     policy_tags=["PII", "HIPAA"],
-    sensitivity=SENSITIVITY_HIGHLY_RESTRICTED,
 )
+record.data.update({"rule": "ssn-pattern", "action": "block"})
 ```
 
-### Logging an Agent Decision
+### Log a model call
 
 ```python
 from lokryn_compliance_log import (
-    LogEntry,
-    EVENT_AGENT_DECISION,
+    EVENT_MODEL_INFERENCE,
     OUTCOME_SUCCESS,
-    SEVERITY_INFO,
-    SENSITIVITY_INTERNAL,
+    GenAIPayload,
+    new_log_request,
 )
 
-log = LogEntry(
-    event_type=EVENT_AGENT_DECISION,
+record = new_log_request(
+    EVENT_MODEL_INFERENCE,
     outcome=OUTCOME_SUCCESS,
-    severity=SEVERITY_INFO,
     actor_id="agent-001",
-    component="decision-engine",
-    environment="production",
-    resource="workflows/customer-support",
-    message="Agent chose to escalate to human",
-    payload=b'{"options": ["respond", "escalate", "defer"], "selected": "escalate", "confidence": 0.92}',
-    policy_tags=["audit-trail"],
-    sensitivity=SENSITIVITY_INTERNAL,
+    duration_ms=1250,
+    genai=GenAIPayload(
+        model="claude-opus-5-5",
+        provider="anthropic",
+        input_tokens=1250,
+        output_tokens=420,
+        finish_reason="end_turn",
+    ),
 )
+assert record.otel_operation_name == "chat"
 ```
+
+### Export to OCSF
+
+```python
+from lokryn_compliance_log import (
+    EVENT_LOGIN,
+    OUTCOME_FAILURE_UNAUTHORIZED,
+    SEVERITY_WARNING,
+    get_ocsf_severity_id,
+    get_ocsf_status_id,
+    new_log_request,
+)
+
+record = new_log_request(
+    EVENT_LOGIN, outcome=OUTCOME_FAILURE_UNAUTHORIZED, severity=SEVERITY_WARNING, actor_id="u-1"
+)
+ocsf = {
+    "class_uid": record.ocsf_class_uid,
+    "activity_id": record.ocsf_activity_id,
+    "category_uid": record.ocsf_class_uid // 1000,
+    "type_uid": record.ocsf_class_uid * 100 + record.ocsf_activity_id,
+    "severity_id": get_ocsf_severity_id(record.severity),
+    "status_id": get_ocsf_status_id(record.outcome),
+    "time": record.time.ToMilliseconds(),
+    "actor": {"user": {"uid": record.actor_id}},
+}
+assert (ocsf["type_uid"], ocsf["severity_id"], ocsf["status_id"]) == (300201, 3, 2)
+```
+
+Complete records in JSON are in [`examples/`](examples/); field-by-field
+mappings for OCSF, OTel GenAI, Elastic ECS and Splunk CIM, plus platform
+notes, are in [`mappings/`](mappings/).
 
 ---
 
-## Why This Schema?
+## Why this schema?
 
-### For Compliance Teams
+### For compliance teams
 
-- Maps directly to SOC2, HIPAA, PCI audit requirements
-- Sensitivity levels match data classification policies
+- Covers the events SOC 2, HIPAA and PCI audits ask about
+- Sensitivity levels match OCSF data classification
 - Policy tags let you filter by compliance framework
 - Outcome tracking shows attempted vs. successful actions
 
-### For AI/Agent Systems
+### For AI/agent systems
 
-- First-class support for tool calls, model inference, and autonomous decisions
-- Tracks delegation chains (agent → sub-agent → tool)
-- Guardrail events create audit trail for safety checks
-- Context access events show what information agents used
+- First-class tool calls, model inference, delegation and guardrail events
+- MCP lifecycle and operations, aligned with the OTel MCP conventions
+- Trace/span correlation for delegation chains (agent → sub-agent → tool)
 
-### For Developers
+### For developers
 
-- Single schema, multiple languages (Python, Go, TypeScript, etc.)
-- Protobuf means type safety and compact serialization
-- Drop-in ready for any logging backend
-- Works with Field Notes or your own system
+- One `.proto`, any language
+- Exports to OCSF, OTel, ECS and Splunk CIM with documented, tested mappings
+- Every mapping is checked against the published standard in CI
 
 ---
 
 ## Ecosystem
 
-This schema is the foundation for:
-
-- **[lokryn-mcp](https://github.com/lokryn-llc/mcp-log)** - MCP client wrapper that auto-generates compliant logs
-- **[Field Notes](https://docs.lokryn.com/docs/field-notes)** - Tamper-evident audit logging with sub-second queries
+- **[mcp-log](https://github.com/lokryn-llc/mcp-log)**: MCP client wrapper that writes these records
+- **[merkle-tree](https://github.com/lokryn-llc/merkle-tree)** and
+  **[pipe-audit](https://github.com/lokryn-llc/pipe-audit)**: hash-chained,
+  signed ledgers for making a log of these records tamper-evident
 
 ---
 

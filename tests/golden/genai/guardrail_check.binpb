@@ -1,0 +1,15 @@
+ (Ô0B²’”­HRagent-assistant-001Zagentbguardrail-servicej
+productionrguardrails/pii-detectionz.PII detected in agent output, response blocked‚trace-llm-abc123Šspan-guard-001’span-llm-001šchat-session-xyz¢HIPAA¢PII¢guardrail-blockª)
+1.0.0lokryn-guardrails1.2.0"LokrynÂ¾
+
+action_takenblock
+
+confidence_score	\Âõ(\ï?
+
+detection_typessn-pattern
+!
+guardrail_namepii-detection
+
+guardrail_version2.1
+$
+redacted_content[SSN REDACTED]
