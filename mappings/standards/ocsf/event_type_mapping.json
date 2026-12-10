@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "target_standard": "ocsf",
-  "target_version": "1.3.0",
+  "target_version": "1.10.0",
   "mappings": [
     {
       "lokryn_event_type": "EVENT_LOGIN",
@@ -86,8 +86,8 @@
     {
       "lokryn_event_type": "EVENT_USER_MANAGEMENT",
       "lokryn_value": 11,
-      "ocsf_class_uid": 3001,
-      "ocsf_class_name": "Account Change",
+      "ocsf_class_uid": 3007,
+      "ocsf_class_name": "User Management",
       "ocsf_activity_id": 1,
       "ocsf_activity_name": "Create"
     },

@@ -30,7 +30,7 @@ EVENT_TYPE_MAPPINGS: dict[int, EventTypeMapping] = {
     8: EventTypeMapping(4001, "Network Activity", 1, "Open", None),  # EVENT_NETWORK_CONNECTION
     9: EventTypeMapping(1007, "Process Activity", 1, "Launch", None),  # EVENT_PROCESS_START
     10: EventTypeMapping(1007, "Process Activity", 2, "Terminate", None),  # EVENT_PROCESS_STOP
-    11: EventTypeMapping(3001, "Account Change", 1, "Create", None),  # EVENT_USER_MANAGEMENT
+    11: EventTypeMapping(3007, "User Management", 1, "Create", None),  # EVENT_USER_MANAGEMENT
     12: EventTypeMapping(6003, "API Activity", 2, "Read", None),  # EVENT_RESOURCE_ACCESS
     # AI/Agent events (20-26)
     20: EventTypeMapping(6003, "API Activity", 1, "Create", "execute_tool"),  # EVENT_TOOL_INVOCATION

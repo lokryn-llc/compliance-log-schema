@@ -44,6 +44,7 @@ def test_ocsf_class_and_activity_exist(value):
     cls = OCSF["classes"].get(str(m.ocsf_class_uid))
     assert cls, f"{name}: OCSF {OCSF['version']} has no class {m.ocsf_class_uid}"
     assert cls["name"] == m.ocsf_class_name, f"{name}: class {m.ocsf_class_uid} is {cls['name']}"
+    assert not cls["deprecated"], f"{name}: {cls['name']} is deprecated in OCSF {OCSF['version']}"
     activity = cls["activities"].get(str(m.ocsf_activity_id))
     assert activity, f"{name}: {cls['name']} has no activity {m.ocsf_activity_id}"
     assert activity == m.ocsf_activity_name, (
