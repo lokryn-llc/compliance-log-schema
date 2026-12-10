@@ -42,6 +42,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Reference exporters `to_ocsf()` (OCSF 1.3.0 event) and
+  `to_otel_attributes()` (OTel GenAI/MCP span attributes). Tests check every
+  name they emit against the vendored standards.
 - `get_ocsf_severity_id()` / `SEVERITY_TO_OCSF_SEVERITY`. Lokryn severity
   was documented as matching OCSF `severity_id` 1-8 exactly; OCSF only has
   1 Informational to 6 Fatal, so a straight copy exported INFO as "Low" and

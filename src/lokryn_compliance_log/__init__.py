@@ -1,5 +1,6 @@
 """Compliance-grade audit logging schema for SOC2, HIPAA, and PCI environments."""
 
+from lokryn_compliance_log.export import OCSF_VERSION, to_ocsf, to_otel_attributes
 from lokryn_compliance_log.mappings import (
     EVENT_TYPE_MAPPINGS,
     get_mapping,
@@ -94,6 +95,10 @@ from lokryn_compliance_log.v1.logentry_pb2 import (
 )
 
 __all__ = [
+    # Exporters
+    "OCSF_VERSION",
+    "to_ocsf",
+    "to_otel_attributes",
     # Write-time helpers
     "SCHEMA_VERSION",
     "new_log_request",
