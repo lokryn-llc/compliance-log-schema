@@ -44,3 +44,22 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+
+  # Push the schema to the Buf Schema Registry, labelled with the release tag.
+  # Skipped (with a warning) when the repository has no BUF_TOKEN secret.
+  buf-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bufbuild/buf-action@v1
+        with:
+          setup_only: true
+      - name: buf push
+        env:
+          BUF_TOKEN: ${{ secrets.BUF_TOKEN }}
+        run: |
+          if [ -z "$BUF_TOKEN" ]; then
+            echo "::warning::BUF_TOKEN is not set; skipping buf push"
+            exit 0
+          fi
+          buf push --label "${{ github.event.release.tag_name }}"
