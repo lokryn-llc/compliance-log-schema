@@ -104,10 +104,10 @@
       "transform": "rename"
     },
     {
-      "lokryn_field": "(derived from event_type)",
+      "lokryn_field": "mcp.method",
       "target_field": "mcp.method.name",
-      "transform": "derive",
-      "notes": "get_mcp_method_name(event_type), MCP events only"
+      "transform": "rename",
+      "notes": "Falls back to get_mcp_method_name(event_type); stamp() fills it"
     },
     {
       "lokryn_field": "mcp.protocol_version",

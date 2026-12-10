@@ -50,6 +50,7 @@ classification is `event_type`, `outcome`, `severity` and `sensitivity`; the
 
 | Group | Fields |
 |---|---|
+| Record identity | `event_id` (UUIDv7, filled by `stamp()`) |
 | Classification | `event_type`, `outcome`, `severity`, `sensitivity` |
 | Derived (write time) | `ocsf_class_uid`, `ocsf_activity_id`, `otel_operation_name` |
 | Occurrence | `time`, `duration_ms` |
@@ -132,8 +133,8 @@ assert record.ocsf_class_uid == 6003   # API Activity, filled by new_log_request
 data = record.SerializeToString()
 ```
 
-`new_log_request()` sets `time` (now, UTC), the derived OCSF/OTel fields, and
-`metadata.schema_version`. For a record built another way, call
+`new_log_request()` sets `time` (now, UTC), a UUIDv7 `event_id`, the derived
+OCSF/OTel fields, `mcp.method` for MCP events, and `metadata.schema_version`. For a record built another way, call
 `stamp(record)` before writing it.
 
 ### Log a guardrail block

@@ -116,6 +116,11 @@
       "lokryn_field": "metadata.product_version",
       "target_field": "agent.version",
       "transform": "rename"
+    },
+    {
+      "lokryn_field": "event_id",
+      "target_field": "event.id",
+      "transform": "rename"
     }
   ]
 }

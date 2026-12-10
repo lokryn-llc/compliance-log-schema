@@ -48,6 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ERROR as "Critical".
 - `get_mcp_method_name()` / `MCP_METHOD_NAMES`: EventType → OTel
   `mcp.method.name`.
+- `MCPPayload.prompt_name` (12) and `prompt_arguments` (13) for
+  `prompts/get`, which previously had nowhere to go except `tool_arguments`.
 - `new_log_request()`, `stamp()` and `problems()`: build a record with the
   derived OCSF/OTel fields, `time` and `metadata.schema_version` filled, and
   check it is complete before writing. `SCHEMA_VERSION` is the package

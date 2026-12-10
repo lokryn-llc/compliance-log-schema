@@ -137,6 +137,11 @@
       "target_field": "category_uid",
       "transform": "derive",
       "notes": "Required by OCSF: class_uid // 1000"
+    },
+    {
+      "lokryn_field": "event_id",
+      "target_field": "metadata.uid",
+      "transform": "rename"
     }
   ]
 }
