@@ -81,7 +81,7 @@ classification is `event_type`, `outcome`, `severity` and `sensitivity`; the
 | AI / agent (20-26) | `EVENT_TOOL_INVOCATION`, `EVENT_MODEL_INFERENCE`, `EVENT_AGENT_DECISION`, `EVENT_DELEGATION`, `EVENT_CONTEXT_ACCESS`, `EVENT_PROMPT_EXECUTION`, `EVENT_GUARDRAIL_CHECK` |
 | MCP (30-42) | `EVENT_MCP_INITIALIZE`, `EVENT_MCP_INITIALIZED`, `EVENT_MCP_PING`, `EVENT_MCP_SHUTDOWN`, `EVENT_TOOL_LIST`, `EVENT_RESOURCE_LIST`, `EVENT_PROMPT_LIST`, `EVENT_RESOURCE_READ`, `EVENT_SAMPLING_REQUEST`, `EVENT_SAMPLING_RESPONSE`, `EVENT_TRANSPORT_CONNECT`, `EVENT_TRANSPORT_DISCONNECT`, `EVENT_TRANSPORT_ERROR` |
 
-Each maps to an OCSF 1.3.0 class and activity, and where one applies an OTel
+Each maps to an OCSF 1.10.0 class and activity, and where one applies an OTel
 `gen_ai.operation.name` and `mcp.method.name`; see
 [`mappings/`](mappings/standards/).
 
@@ -214,7 +214,7 @@ from lokryn_compliance_log import (
 record = new_log_request(
     EVENT_LOGIN, outcome=OUTCOME_FAILURE_UNAUTHORIZED, severity=SEVERITY_WARNING, actor_id="u-1"
 )
-event = to_ocsf(record)  # OCSF 1.3.0 Authentication: Logon, JSON-ready
+event = to_ocsf(record)  # OCSF 1.10.0 Authentication: Logon, JSON-ready
 assert (event["type_uid"], event["severity_id"], event["status_id"]) == (300201, 3, 2)
 assert event["actor"]["user"]["uid"] == "u-1"
 

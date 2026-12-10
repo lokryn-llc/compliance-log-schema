@@ -6,7 +6,7 @@ or field that does not exist in the version it claims to target.
 
 Usage (clone the sources first, at the versions below):
 
-    git clone --depth 1 --branch v1.3.0 https://github.com/ocsf/ocsf-schema
+    git clone --depth 1 --branch v1.10.0 https://github.com/ocsf/ocsf-schema
     git clone --depth 1 --branch v0.1.0 https://github.com/open-telemetry/semantic-conventions-genai
     git clone --depth 1 --branch v1.37.0 https://github.com/open-telemetry/semantic-conventions
     git clone --depth 1 --branch v8.17.0 https://github.com/elastic/ecs
@@ -47,6 +47,15 @@ def _resolve_includes(repo: Path, attrs: dict) -> dict:
     return out
 
 
+def _enum(repo: Path, dictionary: dict, attr: str) -> dict:
+    """An enum's values: the dictionary's, plus base_event's where the base
+    event narrows or extends them (OCSF 1.10 moved status_id's 1/2 there)."""
+    values = {k: v["caption"] for k, v in dictionary[attr].get("enum", {}).items()}
+    base = _load(repo / "events" / "base_event.json")["attributes"].get(attr, {})
+    values.update({k: v["caption"] for k, v in base.get("enum", {}).items()})
+    return dict(sorted(values.items(), key=lambda kv: int(kv[0])))
+
+
 def ocsf(repo: Path) -> dict:
     version = _load(repo / "version.json")["version"]
     categories = _load(repo / "categories.json")["attributes"]
@@ -76,6 +85,7 @@ def ocsf(repo: Path) -> dict:
         classes[str(category * 1000 + d["uid"])] = {
             "name": d["caption"],
             "activities": {k: v for k, v in activities(name).items() if k not in ("0", "99")},
+            "deprecated": bool(d.get("@deprecated")),
         }
 
     objects = {}
@@ -106,10 +116,7 @@ def ocsf(repo: Path) -> dict:
         "version": version,
         "classes": dict(sorted(classes.items(), key=lambda kv: int(kv[0]))),
         "attributes": {a: type_of(a) for a in sorted(dictionary)},
-        "enums": {
-            a: {k: v["caption"] for k, v in dictionary[a]["enum"].items()}
-            for a in ("severity_id", "status_id", "confidentiality_id")
-        },
+        "enums": {a: _enum(repo, dictionary, a) for a in ("severity_id", "status_id", "confidentiality_id")},
         "objects": dict(sorted(obj_out.items())),
     }
 

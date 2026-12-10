@@ -1,4 +1,4 @@
-"""Reference exporters: a LogRequest as an OCSF 1.3.0 event or as OTel
+"""Reference exporters: a LogRequest as an OCSF 1.10.0 event or as OTel
 span attributes.
 
 These turn the mapping tables in ``mappings/standards`` into code, so the
@@ -21,7 +21,7 @@ from lokryn_compliance_log.mappings import (
 )
 from lokryn_compliance_log.v1 import logentry_pb2
 
-OCSF_VERSION = "1.3.0"
+OCSF_VERSION = "1.10.0"
 
 
 def _prune(value: Any) -> Any:
@@ -34,8 +34,54 @@ def _prune(value: Any) -> Any:
     return value
 
 
+_AI_EVENTS = set(range(20, 27)) | set(range(30, 43))
+
+# MCP primitive kind per event, for ai_capability.type_id (1 Tool, 2 Resource,
+# 3 Prompt Template).
+_CAPABILITY_KIND = {
+    logentry_pb2.EVENT_TOOL_INVOCATION: 1,
+    logentry_pb2.EVENT_TOOL_LIST: 1,
+    logentry_pb2.EVENT_RESOURCE_READ: 2,
+    logentry_pb2.EVENT_RESOURCE_LIST: 2,
+    logentry_pb2.EVENT_PROMPT_LIST: 3,
+}
+
+
+def _ai_operation(record: logentry_pb2.LogRequest) -> dict[str, Any]:
+    """OCSF 1.10 AI Operation profile attributes for AI and MCP events."""
+    out: dict[str, Any] = {}
+    genai = None
+    if record.HasField("genai"):
+        genai = record.genai
+    elif record.HasField("mcp") and record.mcp.HasField("sampling"):
+        genai = record.mcp.sampling
+    if genai is not None:
+        if genai.model and genai.provider:  # both required by ai_model
+            out["ai_model"] = {"name": genai.model, "ai_provider": genai.provider}
+        out["message_context"] = {
+            "prompt_tokens": genai.input_tokens or None,
+            "completion_tokens": genai.output_tokens or None,
+            "total_tokens": genai.total_tokens or None,
+        }
+    if record.HasField("mcp"):
+        p = record.mcp
+        kind = 3 if p.prompt_name else _CAPABILITY_KIND.get(record.event_type)
+        name = p.prompt_name or p.tool_name or p.resource_uri
+        if name:  # ai_capability.name is required
+            out["ai_capability"] = {
+                "name": name,
+                "type_id": kind or 0,
+                "source_id": 1,  # MCP
+                "uri": p.resource_uri,
+                "service": {"name": record.server_id, "version": record.server_version},
+            }
+    if record.actor_type == "agent" and record.actor_id:
+        out["ai_agent"] = {"uid": record.actor_id}
+    return out
+
+
 def to_ocsf(record: logentry_pb2.LogRequest) -> dict[str, Any]:
-    """Export a record as an OCSF 1.3.0 event (a JSON-ready dict).
+    """Export a record as an OCSF 1.10.0 event (a JSON-ready dict).
 
     The class and activity come from ``event_type``, not from the stored
     ``ocsf_*`` fields, so records stamped with an older mapping table export
@@ -91,6 +137,9 @@ def to_ocsf(record: logentry_pb2.LogRequest) -> dict[str, Any]:
         },
         "unmapped": unmapped,
     }
+    if record.event_type in _AI_EVENTS:
+        event["metadata"]["profiles"] = ["ai_operation"]
+        event.update(_ai_operation(record))
     out = _prune(event)
     # Required by OCSF even when unknown.
     for key in ("severity_id", "status_id"):

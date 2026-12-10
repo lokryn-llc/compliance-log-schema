@@ -2,9 +2,9 @@
 
 ## Overview
 
-Maps Lokryn compliance log schema to OCSF v1.3.0.
+Maps Lokryn compliance log schema to OCSF v1.10.0.
 
-**Target Version:** 1.3.0
+**Target Version:** 1.10.0
 **Reference:** https://schema.ocsf.io/
 
 ## Design Principles
@@ -17,9 +17,14 @@ Maps Lokryn compliance log schema to OCSF v1.3.0.
 
 ### Event types
 `event_type_mapping.json` (and `mappings.py`) map each EventType to an OCSF
-1.3.0 class and activity. `tests/test_standards.py` checks every class,
-activity, enum value and field path against a snapshot of the OCSF 1.3.0
+1.10.0 class and activity. `tests/test_standards.py` checks every class,
+activity, enum value and field path against a snapshot of the OCSF 1.10.0
 schema in `tests/reference/ocsf.json`.
+
+### AI Operation profile
+For AI and MCP events, `to_ocsf()` adds the OCSF 1.10 `ai_operation`
+profile: `ai_model`, `message_context` (token counts), `ai_capability` (the
+MCP tool, resource or prompt, `source_id` 1 = MCP) and `ai_agent`.
 
 ### Severity
 Lokryn severity is RFC 5424 numbered upward (DEBUG=1 … EMERGENCY=8). It does

@@ -105,3 +105,28 @@ def test_otel_export_of_an_mcp_read_derives_the_method():
     a = clog.to_otel_attributes(r)
     assert a["mcp.method.name"] == "resources/read"
     assert a["mcp.resource.uri"] == "file:///x"
+
+
+def _load(rel):
+    return json_format.ParseDict(
+        json.loads((ROOT / "examples" / rel).read_text(encoding="utf-8")), pb.LogRequest()
+    )
+
+
+def test_ai_operation_profile_on_mcp_sampling():
+    e = clog.to_ocsf(_load("mcp/sampling.json"))
+    assert e["metadata"]["profiles"] == ["ai_operation"]
+    assert e["ai_model"] == {"name": "claude-3-haiku-20240307", "ai_provider": "anthropic"}
+    assert e["message_context"] == {"prompt_tokens": 150, "completion_tokens": 75, "total_tokens": 225}
+
+
+def test_ai_operation_profile_on_mcp_tool_call():
+    e = clog.to_ocsf(_load("mcp/tool_call.json"))
+    cap = e["ai_capability"]
+    assert (cap["name"], cap["type_id"], cap["source_id"]) == ("query", 1, 1)
+    assert e["ai_agent"] == {"uid": "agent-assistant-001"}
+
+
+def test_no_ai_profile_on_traditional_events():
+    e = clog.to_ocsf(_load("traditional/login.json"))
+    assert "profiles" not in e["metadata"] and "ai_model" not in e

@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **OCSF target moved from 1.3.0 to 1.10.0.** `tests/reference/ocsf.json`
+  is re-vendored; the corrected 0.3.0 mappings all still resolve, and a test
+  now rejects classes OCSF marks deprecated.
+- `EVENT_USER_MANAGEMENT` maps to User Management (3007/1 Create): Account
+  Change (3001) is deprecated since OCSF 1.9.
+
+### Added
+
+- `to_ocsf()` fills the OCSF 1.10 AI Operation profile for AI and MCP
+  events: `ai_model` (model + provider), `message_context` (token counts),
+  `ai_capability` (the MCP tool, resource or prompt, with `source_id` MCP),
+  and `ai_agent` when the actor is an agent.
+
 ## [0.3.0] - 2026-12-10
 
 Includes the unreleased 0.2.1 fixes below; 0.2.1 was never published.
