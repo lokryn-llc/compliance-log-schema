@@ -22,38 +22,38 @@ EVENT_TYPE_MAPPINGS: dict[int, EventTypeMapping] = {
     # Traditional audit events (1-12)
     1: EventTypeMapping(3002, "Authentication", 1, "Logon", None),  # EVENT_LOGIN
     2: EventTypeMapping(3002, "Authentication", 2, "Logoff", None),  # EVENT_LOGOUT
-    3: EventTypeMapping(4010, "File Activity", 1, "Read", None),  # EVENT_FILE_ACCESS
-    4: EventTypeMapping(5001, "Security Finding", 2, "Update", None),  # EVENT_POLICY_CHANGE
-    5: EventTypeMapping(3002, "Authentication", 3, "Privilege Escalation", None),  # EVENT_PRIVILEGE_USE
-    6: EventTypeMapping(5002, "Configuration Change", 1, "Create", None),  # EVENT_CONFIG_CHANGE
-    7: EventTypeMapping(3005, "Data Access", 5, "Export", None),  # EVENT_DATA_EXPORT
+    3: EventTypeMapping(1001, "File System Activity", 2, "Read", None),  # EVENT_FILE_ACCESS
+    4: EventTypeMapping(6003, "API Activity", 3, "Update", None),  # EVENT_POLICY_CHANGE
+    5: EventTypeMapping(3003, "Authorize Session", 1, "Assign Privileges", None),  # EVENT_PRIVILEGE_USE
+    6: EventTypeMapping(6003, "API Activity", 3, "Update", None),  # EVENT_CONFIG_CHANGE
+    7: EventTypeMapping(6005, "Datastore Activity", 1, "Read", None),  # EVENT_DATA_EXPORT
     8: EventTypeMapping(4001, "Network Activity", 1, "Open", None),  # EVENT_NETWORK_CONNECTION
     9: EventTypeMapping(1007, "Process Activity", 1, "Launch", None),  # EVENT_PROCESS_START
     10: EventTypeMapping(1007, "Process Activity", 2, "Terminate", None),  # EVENT_PROCESS_STOP
     11: EventTypeMapping(3001, "Account Change", 1, "Create", None),  # EVENT_USER_MANAGEMENT
-    12: EventTypeMapping(6003, "API Activity", 3, "Read", None),  # EVENT_RESOURCE_ACCESS
+    12: EventTypeMapping(6003, "API Activity", 2, "Read", None),  # EVENT_RESOURCE_ACCESS
     # AI/Agent events (20-26)
     20: EventTypeMapping(6003, "API Activity", 1, "Create", "execute_tool"),  # EVENT_TOOL_INVOCATION
     21: EventTypeMapping(6003, "API Activity", 1, "Create", "chat"),  # EVENT_MODEL_INFERENCE
     22: EventTypeMapping(6003, "API Activity", 1, "Create", "invoke_agent"),  # EVENT_AGENT_DECISION
     23: EventTypeMapping(6003, "API Activity", 1, "Create", "invoke_agent"),  # EVENT_DELEGATION
-    24: EventTypeMapping(3005, "Data Access", 1, "Read", "embeddings"),  # EVENT_CONTEXT_ACCESS
+    24: EventTypeMapping(6005, "Datastore Activity", 1, "Read", "retrieval"),  # EVENT_CONTEXT_ACCESS
     25: EventTypeMapping(6003, "API Activity", 1, "Create", "chat"),  # EVENT_PROMPT_EXECUTION
-    26: EventTypeMapping(5001, "Security Finding", 1, "Create", None),  # EVENT_GUARDRAIL_CHECK
+    26: EventTypeMapping(2004, "Detection Finding", 1, "Create", None),  # EVENT_GUARDRAIL_CHECK
     # MCP events (30-42)
-    30: EventTypeMapping(6003, "API Activity", 1, "Create", "create_agent"),  # EVENT_MCP_INITIALIZE
-    31: EventTypeMapping(6003, "API Activity", 1, "Create", "create_agent"),  # EVENT_MCP_INITIALIZED
-    32: EventTypeMapping(6003, "API Activity", 3, "Read", None),  # EVENT_MCP_PING
+    30: EventTypeMapping(6003, "API Activity", 1, "Create", None),  # EVENT_MCP_INITIALIZE
+    31: EventTypeMapping(6003, "API Activity", 1, "Create", None),  # EVENT_MCP_INITIALIZED
+    32: EventTypeMapping(6003, "API Activity", 2, "Read", None),  # EVENT_MCP_PING
     33: EventTypeMapping(6003, "API Activity", 4, "Delete", None),  # EVENT_MCP_SHUTDOWN
-    34: EventTypeMapping(6003, "API Activity", 3, "Read", None),  # EVENT_TOOL_LIST
-    35: EventTypeMapping(6003, "API Activity", 3, "Read", None),  # EVENT_RESOURCE_LIST
-    36: EventTypeMapping(6003, "API Activity", 3, "Read", None),  # EVENT_PROMPT_LIST
-    37: EventTypeMapping(3005, "Data Access", 1, "Read", None),  # EVENT_RESOURCE_READ
+    34: EventTypeMapping(6003, "API Activity", 2, "Read", None),  # EVENT_TOOL_LIST
+    35: EventTypeMapping(6003, "API Activity", 2, "Read", None),  # EVENT_RESOURCE_LIST
+    36: EventTypeMapping(6003, "API Activity", 2, "Read", None),  # EVENT_PROMPT_LIST
+    37: EventTypeMapping(6003, "API Activity", 2, "Read", None),  # EVENT_RESOURCE_READ
     38: EventTypeMapping(6003, "API Activity", 1, "Create", "chat"),  # EVENT_SAMPLING_REQUEST
     39: EventTypeMapping(6003, "API Activity", 1, "Create", "chat"),  # EVENT_SAMPLING_RESPONSE
     40: EventTypeMapping(4001, "Network Activity", 1, "Open", None),  # EVENT_TRANSPORT_CONNECT
     41: EventTypeMapping(4001, "Network Activity", 2, "Close", None),  # EVENT_TRANSPORT_DISCONNECT
-    42: EventTypeMapping(4001, "Network Activity", 5, "Fail", None),  # EVENT_TRANSPORT_ERROR
+    42: EventTypeMapping(4001, "Network Activity", 4, "Fail", None),  # EVENT_TRANSPORT_ERROR
 }
 
 # Default mapping for unknown event types
@@ -118,6 +118,57 @@ def get_otel_operation_name(event_type: int) -> Optional[str]:
         None
     """
     return get_mapping(event_type).otel_operation_name
+
+
+# EventType value -> OTel `mcp.method.name` (the MCP JSON-RPC method). Only
+# event types that correspond to exactly one MCP method are listed;
+# EVENT_TOOL_INVOCATION is "tools/call" when the tool was reached over MCP.
+MCP_METHOD_NAMES: dict[int, str] = {
+    20: "tools/call",  # EVENT_TOOL_INVOCATION (over MCP)
+    30: "initialize",  # EVENT_MCP_INITIALIZE
+    31: "notifications/initialized",  # EVENT_MCP_INITIALIZED
+    32: "ping",  # EVENT_MCP_PING
+    34: "tools/list",  # EVENT_TOOL_LIST
+    35: "resources/list",  # EVENT_RESOURCE_LIST
+    36: "prompts/list",  # EVENT_PROMPT_LIST
+    37: "resources/read",  # EVENT_RESOURCE_READ
+    38: "sampling/createMessage",  # EVENT_SAMPLING_REQUEST
+    39: "sampling/createMessage",  # EVENT_SAMPLING_RESPONSE
+}
+
+
+def get_mcp_method_name(event_type: int) -> Optional[str]:
+    """
+    Get the OTel `mcp.method.name` (MCP JSON-RPC method) for an EventType.
+
+    Returns None for event types that are not a single MCP method.
+    """
+    return MCP_METHOD_NAMES.get(event_type)
+
+
+# Lokryn severity (RFC 5424 levels, numbered upward from DEBUG=1) to OCSF
+# severity_id. The two scales do NOT line up numerically: OCSF has
+# 1 Informational, 2 Low, 3 Medium, 4 High, 5 Critical, 6 Fatal, and no 7 or 8.
+SEVERITY_TO_OCSF_SEVERITY = {
+    0: 0,  # SEVERITY_UNKNOWN -> Unknown
+    1: 1,  # SEVERITY_DEBUG -> Informational
+    2: 1,  # SEVERITY_INFO -> Informational
+    3: 2,  # SEVERITY_NOTICE -> Low
+    4: 3,  # SEVERITY_WARNING -> Medium
+    5: 4,  # SEVERITY_ERROR -> High
+    6: 5,  # SEVERITY_CRITICAL -> Critical
+    7: 5,  # SEVERITY_ALERT -> Critical
+    8: 6,  # SEVERITY_EMERGENCY -> Fatal
+}
+
+
+def get_ocsf_severity_id(severity: int) -> int:
+    """
+    Get OCSF severity_id for a Lokryn Severity.
+
+    Lokryn severity values are NOT OCSF severity_id values; always convert.
+    """
+    return SEVERITY_TO_OCSF_SEVERITY.get(severity, 0)
 
 
 # Outcome prefix collapse rules for OCSF export

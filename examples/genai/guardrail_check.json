@@ -3,7 +3,7 @@
   "outcome": 3,
   "severity": 4,
   "sensitivity": 4,
-  "ocsf_class_uid": 5001,
+  "ocsf_class_uid": 2004,
   "ocsf_activity_id": 1,
   "time": "2024-01-15T10:30:10.000Z",
   "duration_ms": 12,

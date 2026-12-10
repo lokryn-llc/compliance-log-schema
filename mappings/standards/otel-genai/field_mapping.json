@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "target_standard": "otel-genai",
-  "target_version": "1.37.0",
+  "target_version": "semantic-conventions-genai 0.1.0 (gen_ai.*, mcp.*); semantic-conventions 1.37.0 (other attributes)",
   "mappings": [
     {
       "lokryn_field": "otel_operation_name",
@@ -36,8 +36,9 @@
     },
     {
       "lokryn_field": "genai.provider",
-      "target_field": "gen_ai.system",
-      "transform": "rename"
+      "target_field": "gen_ai.provider.name",
+      "transform": "rename",
+      "notes": "gen_ai.system was renamed gen_ai.provider.name"
     },
     {
       "lokryn_field": "genai.input_tokens",
@@ -47,11 +48,6 @@
     {
       "lokryn_field": "genai.output_tokens",
       "target_field": "gen_ai.usage.output_tokens",
-      "transform": "rename"
-    },
-    {
-      "lokryn_field": "genai.total_tokens",
-      "target_field": "gen_ai.usage.total_tokens",
       "transform": "rename"
     },
     {
@@ -82,8 +78,10 @@
     },
     {
       "lokryn_field": "genai.time_to_first_token_ms",
-      "target_field": "gen_ai.server.time_to_first_token",
-      "transform": "rename"
+      "target_field": "gen_ai.response.time_to_first_chunk",
+      "transform": "divide",
+      "transform_value": 1000,
+      "notes": "OTel uses seconds"
     },
     {
       "lokryn_field": "component",
@@ -92,7 +90,7 @@
     },
     {
       "lokryn_field": "environment",
-      "target_field": "deployment.environment",
+      "target_field": "deployment.environment.name",
       "transform": "rename"
     },
     {
@@ -104,6 +102,28 @@
       "lokryn_field": "session_id",
       "target_field": "session.id",
       "transform": "rename"
+    },
+    {
+      "lokryn_field": "(derived from event_type)",
+      "target_field": "mcp.method.name",
+      "transform": "derive",
+      "notes": "get_mcp_method_name(event_type), MCP events only"
+    },
+    {
+      "lokryn_field": "mcp.protocol_version",
+      "target_field": "mcp.protocol.version",
+      "transform": "rename"
+    },
+    {
+      "lokryn_field": "mcp.resource_uri",
+      "target_field": "mcp.resource.uri",
+      "transform": "rename"
+    },
+    {
+      "lokryn_field": "mcp.tool_name",
+      "target_field": "gen_ai.tool.name",
+      "transform": "rename"
     }
-  ]
+  ],
+  "notes": "gen_ai.usage.total_tokens is not an OTel attribute; derive it from input + output tokens if needed"
 }

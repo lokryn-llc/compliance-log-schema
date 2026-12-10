@@ -22,42 +22,42 @@
     {
       "lokryn_event_type": "EVENT_FILE_ACCESS",
       "lokryn_value": 3,
-      "ocsf_class_uid": 4010,
-      "ocsf_class_name": "File Activity",
-      "ocsf_activity_id": 1,
+      "ocsf_class_uid": 1001,
+      "ocsf_class_name": "File System Activity",
+      "ocsf_activity_id": 2,
       "ocsf_activity_name": "Read"
     },
     {
       "lokryn_event_type": "EVENT_POLICY_CHANGE",
       "lokryn_value": 4,
-      "ocsf_class_uid": 5001,
-      "ocsf_class_name": "Security Finding",
-      "ocsf_activity_id": 2,
+      "ocsf_class_uid": 6003,
+      "ocsf_class_name": "API Activity",
+      "ocsf_activity_id": 3,
       "ocsf_activity_name": "Update"
     },
     {
       "lokryn_event_type": "EVENT_PRIVILEGE_USE",
       "lokryn_value": 5,
-      "ocsf_class_uid": 3002,
-      "ocsf_class_name": "Authentication",
-      "ocsf_activity_id": 3,
-      "ocsf_activity_name": "Privilege Escalation"
+      "ocsf_class_uid": 3003,
+      "ocsf_class_name": "Authorize Session",
+      "ocsf_activity_id": 1,
+      "ocsf_activity_name": "Assign Privileges"
     },
     {
       "lokryn_event_type": "EVENT_CONFIG_CHANGE",
       "lokryn_value": 6,
-      "ocsf_class_uid": 5002,
-      "ocsf_class_name": "Configuration Change",
-      "ocsf_activity_id": 1,
-      "ocsf_activity_name": "Create"
+      "ocsf_class_uid": 6003,
+      "ocsf_class_name": "API Activity",
+      "ocsf_activity_id": 3,
+      "ocsf_activity_name": "Update"
     },
     {
       "lokryn_event_type": "EVENT_DATA_EXPORT",
       "lokryn_value": 7,
-      "ocsf_class_uid": 3005,
-      "ocsf_class_name": "Data Access",
-      "ocsf_activity_id": 5,
-      "ocsf_activity_name": "Export"
+      "ocsf_class_uid": 6005,
+      "ocsf_class_name": "Datastore Activity",
+      "ocsf_activity_id": 1,
+      "ocsf_activity_name": "Read"
     },
     {
       "lokryn_event_type": "EVENT_NETWORK_CONNECTION",
@@ -96,7 +96,7 @@
       "lokryn_value": 12,
       "ocsf_class_uid": 6003,
       "ocsf_class_name": "API Activity",
-      "ocsf_activity_id": 3,
+      "ocsf_activity_id": 2,
       "ocsf_activity_name": "Read"
     },
     {
@@ -134,8 +134,8 @@
     {
       "lokryn_event_type": "EVENT_CONTEXT_ACCESS",
       "lokryn_value": 24,
-      "ocsf_class_uid": 3005,
-      "ocsf_class_name": "Data Access",
+      "ocsf_class_uid": 6005,
+      "ocsf_class_name": "Datastore Activity",
       "ocsf_activity_id": 1,
       "ocsf_activity_name": "Read"
     },
@@ -150,8 +150,8 @@
     {
       "lokryn_event_type": "EVENT_GUARDRAIL_CHECK",
       "lokryn_value": 26,
-      "ocsf_class_uid": 5001,
-      "ocsf_class_name": "Security Finding",
+      "ocsf_class_uid": 2004,
+      "ocsf_class_name": "Detection Finding",
       "ocsf_activity_id": 1,
       "ocsf_activity_name": "Create"
     },
@@ -176,7 +176,7 @@
       "lokryn_value": 32,
       "ocsf_class_uid": 6003,
       "ocsf_class_name": "API Activity",
-      "ocsf_activity_id": 3,
+      "ocsf_activity_id": 2,
       "ocsf_activity_name": "Read"
     },
     {
@@ -192,7 +192,7 @@
       "lokryn_value": 34,
       "ocsf_class_uid": 6003,
       "ocsf_class_name": "API Activity",
-      "ocsf_activity_id": 3,
+      "ocsf_activity_id": 2,
       "ocsf_activity_name": "Read"
     },
     {
@@ -200,7 +200,7 @@
       "lokryn_value": 35,
       "ocsf_class_uid": 6003,
       "ocsf_class_name": "API Activity",
-      "ocsf_activity_id": 3,
+      "ocsf_activity_id": 2,
       "ocsf_activity_name": "Read"
     },
     {
@@ -208,15 +208,15 @@
       "lokryn_value": 36,
       "ocsf_class_uid": 6003,
       "ocsf_class_name": "API Activity",
-      "ocsf_activity_id": 3,
+      "ocsf_activity_id": 2,
       "ocsf_activity_name": "Read"
     },
     {
       "lokryn_event_type": "EVENT_RESOURCE_READ",
       "lokryn_value": 37,
-      "ocsf_class_uid": 3005,
-      "ocsf_class_name": "Data Access",
-      "ocsf_activity_id": 1,
+      "ocsf_class_uid": 6003,
+      "ocsf_class_name": "API Activity",
+      "ocsf_activity_id": 2,
       "ocsf_activity_name": "Read"
     },
     {
@@ -256,7 +256,7 @@
       "lokryn_value": 42,
       "ocsf_class_uid": 4001,
       "ocsf_class_name": "Network Activity",
-      "ocsf_activity_id": 5,
+      "ocsf_activity_id": 4,
       "ocsf_activity_name": "Fail"
     }
   ]
